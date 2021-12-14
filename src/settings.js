@@ -15,23 +15,24 @@ const Settings = ({ attributes, setAttributes }) => {
 
     return <>
         <InspectorControls>
-            <PanelBody className='bPlPanelBody' title={__('3D Model Settings', '3d-model-block')}>
+            <PanelBody className='bPlPanelBody' title={__('3D Model Settings', '3d-viewer-block')}>
                 <PanelRow>
-                    <Title mt='0'>{__('Source Type:', '3d-model-block')}</Title>
+                    <Title mt='0'>{__('Source Type:', '3d-viewer-block')}</Title>
                     <BtnGroup value={sourceType} onChange={val => setAttributes({ sourceType: val })} options={sourceTypes} />
                 </PanelRow>
+                {'upload' === sourceType && <small>{__('Please refresh the page first, if you install the plugin for the first time')}</small>}
 
                 {'upload' === sourceType && <>
-                    <Title>{__('Upload:', '3d-model-block')}</Title>
+                    <Title>{__('Upload:', '3d-viewer-block')}</Title>
 
                     <div className='editImageHolder'>
                         <div className='mediaControl'>
                             <MediaUpload allowedTypes={['model/gltf-binary']} value={model?.id} onSelect={onModelSelect} render={({ open }) =>
                                 !model.url ? <div className='btnControl'>
-                                    <Button icon='upload' onClick={open}>{__('Upload', 'bplugins')}</Button>
+                                    <Button icon='upload' onClick={open}>{__('Upload', '3d-viewer-block')}</Button>
                                 </div> : <div className='btnControl'>
-                                    <Button icon='controls-repeat' onClick={open}>{__('Replace', 'bplugins')}</Button>
-                                    <Button icon='exit' onClick={() => setAttributes({ model: { id: null, url: '', title: '' } })} className='btnRed'>{__('Remove', 'bplugins')}</Button>
+                                    <Button icon='controls-repeat' onClick={open}>{__('Replace', '3d-viewer-block')}</Button>
+                                    <Button icon='exit' onClick={() => setAttributes({ model: { id: null, url: '', title: '' } })} className='btnRed'>{__('Remove', '3d-viewer-block')}</Button>
                                 </div>} />
                         </div>
 
@@ -44,17 +45,17 @@ const Settings = ({ attributes, setAttributes }) => {
                     <TextControl value={modelLink} onChange={val => setAttributes({ modelLink: val })} />
                 </>}
 
-                <UnitControl className='mt20' label={__('Width:', '3d-model-block')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit, perUnit, emUnit]} />
-                <small>{__('Keep width 0, to auto width.', '3d-model-block')}</small>
+                <UnitControl className='mt20' label={__('Width:', '3d-viewer-block')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit, perUnit, emUnit]} />
+                <small>{__('Keep width 0, to auto width.', '3d-viewer-block')}</small>
 
-                <UnitControl className='mt20' label={__('Height:', '3d-model-block')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit, perUnit, emUnit]} />
-                <small>{__('Keep height 0, to 350px height.', '3d-model-block')}</small>
+                <UnitControl className='mt20' label={__('Height:', '3d-viewer-block')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit, perUnit, emUnit]} />
+                <small>{__('Keep height 0, to 350px height.', '3d-viewer-block')}</small>
 
-                <ToggleControl className='mt20' label={__('Controls via mouse/touch', '3d-model-block')} checked={isTouchMove} onChange={val => setAttributes({ isTouchMove: val })} />
+                <ToggleControl className='mt20' label={__('Controls via mouse/touch', '3d-viewer-block')} checked={isTouchMove} onChange={val => setAttributes({ isTouchMove: val })} />
 
                 {isTouchMove && <>
-                    <ToggleControl className='mt20' label={__('Zoom', '3d-model-block')} checked={isZoom} onChange={val => setAttributes({ isZoom: val })} />
-                    <small>{__(`Enable 'Controls via mouse/touch' to work Zoom!`, '3d-model-block')}</small>
+                    <ToggleControl className='mt20' label={__('Zoom', '3d-viewer-block')} checked={isZoom} onChange={val => setAttributes({ isZoom: val })} />
+                    <small>{__(`Enable 'Controls via mouse/touch' to work Zoom!`, '3d-viewer-block')}</small>
                 </>}
 
                 <PanelRow className='mt20'>
@@ -67,14 +68,14 @@ const Settings = ({ attributes, setAttributes }) => {
         <BlockControls>
             {model?.url && <ToolbarGroup className='bPlToolbar'>
                 <MediaUploadCheck>
-                    <MediaUpload allowedTypes={['model/gltf-binary']} value={model?.id} onSelect={onModelSelect} render={({ open }) => <ToolbarButton label={__('Edit 3D Model:', '3d-model-block')} icon='edit' onClick={open} />} />
+                    <MediaUpload allowedTypes={['model/gltf-binary']} value={model?.id} onSelect={onModelSelect} render={({ open }) => <ToolbarButton label={__('Edit 3D Model:', '3d-viewer-block')} icon='edit' onClick={open} />} />
                 </MediaUploadCheck>
             </ToolbarGroup>}
 
             <AlignmentToolbar value={alignment} onChange={val => setAttributes({ alignment: val })} describedBy={__('3D Model Alignment')} alignmentControls={[
-                { title: __('3D Model in left', '3d-model-block'), align: 'left', icon: 'align-left' },
-                { title: __('3D Model in center', '3d-model-block'), align: 'center', icon: 'align-center' },
-                { title: __('3D Model in right', '3d-model-block'), align: 'right', icon: 'align-right' }
+                { title: __('3D Model in left', '3d-viewer-block'), align: 'left', icon: 'align-left' },
+                { title: __('3D Model in center', '3d-viewer-block'), align: 'center', icon: 'align-center' },
+                { title: __('3D Model in right', '3d-viewer-block'), align: 'right', icon: 'align-right' }
             ]} />
         </BlockControls>
     </>;

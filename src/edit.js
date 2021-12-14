@@ -31,7 +31,7 @@ const Edit = props => {
     }, [sourceType, model, modelLink, isTouchMove, isZoom, loadingType]);
 
     return <>
-        <Settings attributes={props.attributes} setAttributes={setAttributes} clientId={clientId} srabon='Wasek bellah' />
+        <Settings attributes={props.attributes} setAttributes={setAttributes} clientId={clientId} />
 
         <div className={className} id={`tdvb3DViewerBlock-${clientId}`}>
             <style dangerouslySetInnerHTML={{
@@ -45,7 +45,7 @@ const Edit = props => {
                 }
             `}} />
 
-            {'upload' === sourceType && !model.url ? <p className='noModel'>{__('Please, upload Model or enter Model Link first!', '3d-model-block')}</p> : ''}
+            {'upload' === sourceType && !model.url ? <p className='noModel'>{__('Please, upload Model or enter Model Link first!', '3d-viewer-block')}</p> : ''}
 
             <div className='tdvb3DViewerBlock' ref={tdvb3DViewerBlock}>
                 <model-viewer

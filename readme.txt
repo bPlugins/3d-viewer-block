@@ -1,4 +1,4 @@
-=== 3D Viewer Block - Gutenberg 3D Viewer Block ===
+=== 3D Viewer Block ===
 Contributors: abuhayat, charlescormier
 Donate link: https://gum.co/wpdonate/
 Tags: block, 3d, 3d model, 3d viewer, Gutenberg block

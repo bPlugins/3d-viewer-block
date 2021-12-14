@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: 3D Viewer Block - Gutenberg Block
+ * Plugin Name: 3D Viewer Block
  * Description: Display interactive 3D models on the web
  * Version: 1.0.0
  * Author: bPlugins LLC
