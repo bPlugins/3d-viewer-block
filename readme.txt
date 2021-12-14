@@ -9,11 +9,11 @@ Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Display interactive 3D models on the web
+Display interactive 3D models on the web.
 
 == Description ==
 
-Display interactive 3D models on the web
+Display interactive 3D models on the web. This is a block plugin that will add a new block in the block (3D Viewer ) editor of WordPress.
 
 
 **[Demos](https://bblockswp.com/demo/3d-viewer-block/)**
@@ -97,7 +97,8 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Screenshots ==
 
-1. All 3D Viewer
+1. 3D Viewer
+2. Settings
 
 
 == Changelog ==

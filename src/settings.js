@@ -20,7 +20,7 @@ const Settings = ({ attributes, setAttributes }) => {
                     <Title mt='0'>{__('Source Type:', '3d-viewer-block')}</Title>
                     <BtnGroup value={sourceType} onChange={val => setAttributes({ sourceType: val })} options={sourceTypes} />
                 </PanelRow>
-                {'upload' === sourceType && <small>{__('Please refresh the page first, if you install the plugin for the first time')}</small>}
+                {'upload' === sourceType && <small>{__('Please refresh the page first, if you install the plugin for the first time from gutenberg editor')}</small>}
 
                 {'upload' === sourceType && <>
                     <Title>{__('Upload:', '3d-viewer-block')}</Title>

@@ -63,7 +63,7 @@ class tdvb3DViewerBlock{
         echo wp_get_script_tag( [
             'src'  => TDVB_ASSETS_DIR . 'js/model-viewer.min.js',
             'type' => 'module',
-        ] ) ;
+        ] );
     }
 
     function register() {
