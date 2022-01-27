@@ -47,7 +47,7 @@
             "type": "string",
             "default": "350px"
         },
-        "isMouseMove": {
+        "isTouchMove": {
             "type": "boolean",
             "default": true
         },
@@ -69,9 +69,10 @@
     },
     "example": {
         "attributes": {
-            "preview": true
+            "preview": true,
+            "sourceType": "link"
         }
     },
-    "editorScript": "file:./dist/editor.js",
-    "style": "file:./dist/style.css"
+    "editorScript": "file:dist/editor.js",
+    "script": "file:dist/script.js"
 }

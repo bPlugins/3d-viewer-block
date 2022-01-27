@@ -44,7 +44,7 @@ class tdvb3DViewerBlock{
 
     function __construct(){
         add_action( 'enqueue_block_assets', [$this, 'enqueueBlockAssets'] );
-        add_action( 'init', [$this, 'register'] );
+        add_action( 'init', [$this, 'onInit'] );
 
         add_filter( 'upload_mimes', [$this, 'uploadMimes'] );
         if ( version_compare( $GLOBALS['wp_version'], '5.1' ) >= 0 ) {
@@ -66,18 +66,14 @@ class tdvb3DViewerBlock{
         ] );
     }
 
-    function register() {
-        wp_register_script( 'tdvb_editor_script', plugins_url( 'dist/editor.js', __FILE__ ), [ 'wp-blob', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-compose', 'wp-data', 'wp-element', 'wp-html-entities', 'wp-i18n', 'wp-rich-text' ], TDVB_PLUGIN_VERSION, false ); // Backend Script
-        wp_register_style( 'tdvb_editor_style', plugins_url( 'dist/editor.css', __FILE__ ), [ 'wp-edit-blocks' ], TDVB_PLUGIN_VERSION ); // Backend Style
-        wp_register_script( 'tdvb_script', plugins_url( 'dist/script.js', __FILE__ ), [ 'jquery' ], TDVB_PLUGIN_VERSION, true ); // Frontend Script
-        wp_register_style( 'tdvb_style', plugins_url( 'dist/style.css', __FILE__ ), [ 'wp-editor' ], TDVB_PLUGIN_VERSION ); // Both Style
+    function onInit() {
+        wp_register_style( 'tdvb-td-viewer-editor-style', plugins_url( 'dist/editor.css', __FILE__ ), [ 'wp-edit-blocks' ], TDVB_PLUGIN_VERSION ); // Backend Style
+        wp_register_style( 'tdvb-td-viewer-style', plugins_url( 'dist/style.css', __FILE__ ), [ 'wp-editor' ], TDVB_PLUGIN_VERSION ); // Both Style
 
-        register_block_type( 'tdvb/td-viewer', [
-            'editor_script' => 'tdvb_editor_script',
-            'editor_style'  => 'tdvb_editor_style',
-            'script'        => 'tdvb_script',
-            'style'         => 'tdvb_style',
-            'render_callback' => [$this, 'render']
+        register_block_type( __DIR__, [
+            'editor_style'      => 'tdvb-td-viewer-editor-style',
+            'style'             => 'tdvb-td-viewer-style',
+            'render_callback'   => [$this, 'render'],
         ] ); // Register Block
 
         wp_set_script_translations( 'tdvb_editor_script', '3d-viewer-block', plugin_dir_path( __FILE__ ) . 'languages' ); // Translate
@@ -85,17 +81,6 @@ class tdvb3DViewerBlock{
 
     function render( $attributes ){
         extract( $attributes );
-        $align = $align ?? '';
-        $cId = $cId ?? '';
-        $alignment = $alignment ?? 'center';
-        $sourceType = $sourceType ?? 'upload';
-        $model = $model ?? [ 'id' => null, 'url' => '', 'title' => '' ];
-        $modelLink = $modelLink ?? 'https://modelviewer.dev/shared-assets/models/shishkebab.glb';
-        $width = $width ?? '100%';
-        $height = $height ?? '350px';
-        $isTouchMove = $isTouchMove ?? true;
-        $isZoom = $isZoom ?? true;
-        $loadingType = $loadingType ?? 'auto';
 
         $tDViewerStyle = new TDVBStyleGenerator(); // Generate Styles
         $tDViewerStyle::addStyle( "#tdvb3DViewerBlock-$cId .tdvb3DViewerBlock", [

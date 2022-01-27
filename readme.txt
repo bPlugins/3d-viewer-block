@@ -1,26 +1,36 @@
-=== 3D Viewer Block ===
+=== 3D Viewer Block- Simple Yet Powerful 3D Viewer. ===
 Contributors: abuhayat, charlescormier
 Donate link: https://gum.co/wpdonate/
 Tags: block, 3d, 3d model, 3d viewer, Gutenberg block
 Requires at least: 5.0+
-Tested up to: 5.8.2
-Stable tag: 1.0.0
+Tested up to: 5.9
+Stable tag: 1.0.1
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Display interactive 3D models on the web.
+Embed 3D models. Display interactive 3D models within a few clicks.  
 
 == Description ==
 
-Display interactive 3D models on the web. This is a block plugin that will add a new block in the block (3D Viewer ) editor of WordPress.
+Simple Yet Powerful 3D Viewer. Make your website look more interactive and visually appealing with 3D Viewer. This is a block plugin that will add a new block in the block (3D Viewer ) editor of WordPress. You can embed .glt, .gltF model file in post, page, widget areas. It comes with everything you need to make the most out of 3D. advertise your products interestingly
+
+= For whom = 
+* Creative Designer and Agencies. 
+* Trainer / Course Creators
+* E-commerce Site who wanna display their products with 3D. 
+* Web designer / developer
+* Real estate
 
 
-**[Demos](https://bblockswp.com/demo/3d-viewer-block/)**
+**[Demos](https://bblockswp.com/demo/3d-viewer/)**
 
 
 = Features =
 - **Fully Customizable**: All the options you need to arrange the showcase to your liking are available here.
+- **Controls**: Controls via mouse/touch
+- **Responsive**: Works great with any devices. 
+- **External Source**: Use models from others cloud storage. 
 
 
 = How to use =
@@ -103,11 +113,17 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.0.1 =
+* Performance upgrade
+
 = 1.0.0 =
 * Initial Release
 
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+* Performance upgrade
 
 = 1.0.0 =
 * Initial Release
