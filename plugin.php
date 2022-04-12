@@ -2,7 +2,7 @@
 /**
  * Plugin Name: 3D Viewer Block
  * Description: Display interactive 3D models on the web
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: bPlugins LLC
  * Author URI: http://bplugins.com
  * License: GPLv3
@@ -14,29 +14,8 @@
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // Constant
-define( 'TDVB_PLUGIN_VERSION', 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.2' );
+define( 'TDVB_PLUGIN_VERSION', 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.3' );
 define( 'TDVB_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );
-
-// Generate Styles
-class TDVBStyleGenerator {
-	public static $styles = [];
-	public static function addStyle( $selector, $styles ){
-		if( array_key_exists( $selector, self::$styles ) ){
-			self::$styles[$selector] = wp_parse_args( self::$styles[$selector], $styles );
-		}else { self::$styles[$selector] = $styles; }
-	}
-	public static function renderStyle(){
-		$output = '';
-		foreach( self::$styles as $selector => $style ){
-			$new = '';
-			foreach( $style as $property => $value ){
-				if( $value == '' ){ $new .= $property; }else { $new .= " $property: $value;"; }
-			}
-			$output .= "$selector { $new }";
-		}
-		return $output;
-	}
-}
 
 // 3D Viewer Block
 class TDVB3DViewerBlock{
@@ -73,35 +52,10 @@ class TDVB3DViewerBlock{
 	function render( $attributes ){
 		extract( $attributes );
 
-		$tDViewerStyle = new TDVBStyleGenerator(); // Generate Styles
-		$tDViewerStyle::addStyle( "#tdvb3DViewerBlock-$cId .tdvb3DViewerBlock", [
-			'text-align' => $alignment
-		] );
-		$tDViewerStyle::addStyle( "#tdvb3DViewerBlock-$cId .tdvb3DViewerBlock .tdvbModel", [
-			'width' => '0px' === $width || '0%' === $width || '0em' === $width ? 'auto' : $width,
-			'height' => '0px' === $height || '0%' === $height || '0em' === $height ? '350px' : $height,
-		] );
-
-		$jsonData = wp_json_encode( [ 'isTouchMove' => $isTouchMove, 'isZoom' => $isZoom ] );
-
 		ob_start(); ?>
-		<div class='wp-block-tdvb-td-viewer <?php echo 'align' . esc_attr( $align ); ?>' id='tdvb3DViewerBlock-<?php echo esc_attr( $cId ) ?>' data-model='<?php echo esc_attr( $jsonData ); ?>'>
-			<style><?php echo wp_kses( $tDViewerStyle::renderStyle(), [] ) ?></style>
+		<div class='wp-block-tdvb-td-viewer <?php echo 'align' . esc_attr( $align ); ?>' id='tdvb3DViewerBlock-<?php echo esc_attr( $cId ) ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'></div>
 
-			<div class='tdvb3DViewerBlock'>
-				<model-viewer
-					class='tdvbModel'
-					src='<?php echo esc_url( 'upload' === $sourceType ? $model['url'] : $modelLink ); ?>'
-					alt='<?php echo esc_attr( 'upload' === $sourceType ? $model['title'] : '' ); ?>'
-					camera-controls
-					loading='<?php echo esc_attr( $loadingType ); ?>'
-					auto-rotate
-				></model-viewer>
-			</div> <!-- 3D Viewer Block -->
-		</div>
-
-		<?php $tDViewerStyle::$styles = []; // Empty styles
-		return ob_get_clean();
+		<?php return ob_get_clean();
 	} // Render
 
 	//Allow some additional file types for upload

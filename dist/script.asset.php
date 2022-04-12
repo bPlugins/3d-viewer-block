@@ -1,5 +1,5 @@
 <?php
 return [
-	'dependencies' => [ 'jquery' ],
+	'dependencies' => [ 'wp-element', 'jquery' ],
 	'version' => TDVB_PLUGIN_VERSION
 ];

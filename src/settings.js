@@ -1,10 +1,11 @@
 import { __ } from '@wordpress/i18n';
 import { InspectorControls, BlockControls, AlignmentToolbar, MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
-import { PanelBody, PanelRow, TextControl, ToggleControl, SelectControl, __experimentalUnitControl as UnitControl, Button, ToolbarGroup, ToolbarButton } from '@wordpress/components';
+import { PanelBody, PanelRow, TextControl, ToggleControl, SelectControl, __experimentalUnitControl as UnitControl, Button, ToolbarGroup, ToolbarButton, Dashicon } from '@wordpress/components';
 
-// Components
+// Settings Components
 import Title from '../../Components/Title';
 import BtnGroup from '../../Components/BtnGroup';
+
 import options from './Const/options';
 const { sourceTypes, loadingTypes, pxUnit, perUnit, emUnit } = options;
 
@@ -15,6 +16,19 @@ const Settings = ({ attributes, setAttributes }) => {
 
 	return <>
 		<InspectorControls>
+			<PanelBody className='bPlPanelBody help' title={__('Help', '3d-viewer-block')}>
+				{/* <div className='helpItem'>
+                    <a href='https://bblockswp.com/docs/3d-viewer-block/' target='_blank' rel='noreferrer'><Dashicon icon='book' size={23} />{__('Read Documentation', '3d-viewer-block')}</a>
+                </div> */}
+
+				<div className='helpItem rateUs'>
+					<a href='https://wordpress.org/support/plugin/3d-viewer-block/reviews/#new-post' target='_blank' rel='noreferrer'>
+						<span><Dashicon icon='star-filled' size={23} />{__('Would you please rate us?', '3d-viewer-block')}</span>
+						<span>{__('We are new and we need your help to grow!🙏', '3d-viewer-block')}</span>
+					</a>
+				</div>
+			</PanelBody>
+
 			<PanelBody className='bPlPanelBody' title={__('3D Model Settings', '3d-viewer-block')}>
 				<PanelRow>
 					<Title mt='0'>{__('Source Type:', '3d-viewer-block')}</Title>

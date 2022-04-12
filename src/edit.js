@@ -1,12 +1,15 @@
 import { __ } from '@wordpress/i18n';
 import { useEffect, useRef } from '@wordpress/element';
 
-import Settings from './settings';
+import Settings from './Settings';
+import Style from './Style';
+import TDViewer from './TDViewer';
 
 const Edit = props => {
-	const { className, attributes: { alignment, sourceType, model, modelLink, width, height, isTouchMove, isZoom, loadingType }, setAttributes, clientId } = props;
+	const { className, attributes, setAttributes, clientId } = props;
+	const { sourceType, model, modelLink, isTouchMove, isZoom, loadingType } = attributes;
 
-	useEffect(() => { clientId && setAttributes({ cId: clientId }); }, [clientId]); // Set & Update clientId to cId
+	useEffect(() => { clientId && setAttributes({ cId: clientId.substring(0, 10) }); }, [clientId]); // Set & Update clientId to cId
 
 	const tdvb3DViewerBlock = useRef(null);
 
@@ -31,32 +34,14 @@ const Edit = props => {
 	}, [sourceType, model, modelLink, isTouchMove, isZoom, loadingType]);
 
 	return <>
-		<Settings attributes={props.attributes} setAttributes={setAttributes} clientId={clientId} />
+		<Settings attributes={attributes} setAttributes={setAttributes} clientId={clientId} />
 
 		<div className={className} id={`tdvb3DViewerBlock-${clientId}`}>
-			<style dangerouslySetInnerHTML={{
-				__html: `
-				#tdvb3DViewerBlock-${clientId} .tdvb3DViewerBlock{
-					text-align: ${alignment};
-				}
-				#tdvb3DViewerBlock-${clientId} .tdvb3DViewerBlock .tdvbModel{
-					width: ${'0px' === width || '0%' === width || '0em' === width ? 'auto' : width};
-					height: ${'0px' === height || '0%' === height || '0em' === height ? '350px' : height};
-				}
-			`}} />
+			<Style attributes={attributes} clientId={clientId} />
 
 			{'upload' === sourceType && !model.url ? <p className='noModel'>{__('Please, upload Model or enter Model Link first!', '3d-viewer-block')}</p> : ''}
 
-			<div className='tdvb3DViewerBlock' ref={tdvb3DViewerBlock}>
-				<model-viewer
-					className='tdvbModel'
-					src={'upload' === sourceType ? model?.url : modelLink}
-					alt={'upload' === sourceType ? model?.title : ''}
-					camera-controls
-					loading={loadingType}
-					auto-rotate
-				></model-viewer>
-			</div>
+			<TDViewer attributes={attributes} ref={tdvb3DViewerBlock} />
 		</div >
 	</>;
 };

@@ -2,7 +2,7 @@
 	"apiVersion": "1",
 	"name": "tdvb/td-viewer",
 	"title": "3D Viewer",
-	"description": "Display interactive 3D models on the web",
+	"description": "Display interactive 3D models on the web.",
 	"category": "widgets",
 	"keywords": [
 		"3d",
