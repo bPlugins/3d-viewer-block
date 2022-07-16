@@ -2,7 +2,7 @@
 /**
  * Plugin Name: 3D Viewer Block
  * Description: Display interactive 3D models on the web
- * Version: 1.0.3
+ * Version: 1.0.4
  * Author: bPlugins LLC
  * Author URI: http://bplugins.com
  * License: GPLv3
@@ -14,7 +14,7 @@
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // Constant
-define( 'TDVB_PLUGIN_VERSION', 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.3' );
+define( 'TDVB_PLUGIN_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.4' );
 define( 'TDVB_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );
 
 // 3D Viewer Block
@@ -52,8 +52,11 @@ class TDVB3DViewerBlock{
 	function render( $attributes ){
 		extract( $attributes );
 
+		$className = $className ?? '';
+		$tdvbBlockClassName = 'wp-block-tdvb-td-viewer ' . $className . ' align' . $align;
+
 		ob_start(); ?>
-		<div class='wp-block-tdvb-td-viewer <?php echo 'align' . esc_attr( $align ); ?>' id='tdvb3DViewerBlock-<?php echo esc_attr( $cId ) ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'></div>
+		<div class='<?php echo esc_attr( $tdvbBlockClassName ); ?>' id='tdvb3DViewerBlock-<?php echo esc_attr( $cId ) ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'></div>
 
 		<?php return ob_get_clean();
 	} // Render

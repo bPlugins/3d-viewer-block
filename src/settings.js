@@ -17,17 +17,18 @@ const Settings = ({ attributes, setAttributes }) => {
 	return <>
 		<InspectorControls>
 			<PanelBody className='bPlPanelBody help' title={__('Help', '3d-viewer-block')}>
-				{/* <div className='helpItem'>
-                    <a href='https://bblockswp.com/docs/3d-viewer-block/' target='_blank' rel='noreferrer'><Dashicon icon='book' size={23} />{__('Read Documentation', '3d-viewer-block')}</a>
-                </div> */}
+				<div className='helpItem'>
+					<a href='https://bblockswp.com/docs/3d-viewer-block/' target='_blank' rel='noreferrer'><Dashicon icon='book' />{__('Read Documentation', '3d-viewer-block')}</a>
+				</div>
 
 				<div className='helpItem rateUs'>
 					<a href='https://wordpress.org/support/plugin/3d-viewer-block/reviews/#new-post' target='_blank' rel='noreferrer'>
-						<span><Dashicon icon='star-filled' size={23} />{__('Would you please rate us?', '3d-viewer-block')}</span>
+						<span><Dashicon icon='star-filled' />{__('Would you please rate us?', '3d-viewer-block')}</span>
 						<span>{__('We are new and we need your help to grow!🙏', '3d-viewer-block')}</span>
 					</a>
 				</div>
 			</PanelBody>
+
 
 			<PanelBody className='bPlPanelBody' title={__('3D Model Settings', '3d-viewer-block')}>
 				<PanelRow>
@@ -55,7 +56,7 @@ const Settings = ({ attributes, setAttributes }) => {
 				</>}
 
 				{'link' === sourceType && <>
-					<Title>{__('Model Link:', 'block-directory')}</Title>
+					<Title>{__('Model Link:', '3d-viewer-block')}</Title>
 					<TextControl value={modelLink} onChange={val => setAttributes({ modelLink: val })} />
 				</>}
 
@@ -78,6 +79,7 @@ const Settings = ({ attributes, setAttributes }) => {
 				</PanelRow>
 			</PanelBody>
 		</InspectorControls>
+
 
 		<BlockControls>
 			{model?.url && <ToolbarGroup className='bPlToolbar'>

@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		render(<>
 			<Style attributes={attributes} clientId={attributes.cId} />
+
 			<RenderTDViewer attributes={attributes} />
 		</>, tDViewer);
 

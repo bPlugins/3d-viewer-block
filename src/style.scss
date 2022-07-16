@@ -1,19 +1,23 @@
 $primaryColor: #4527a4;
 
 // Common CSS
-html{
+html {
 	scroll-behavior: smooth;
 }
 
 // Dashicon
-.dashicons{
+.dashicons {
 	font-family: dashicons !important;
 }
 
 // 3D Viewer
-.wp-block-tdvb-td-viewer{
-	.tdvb3DViewerBlock{
-		model-viewer{
+.wp-block-tdvb-td-viewer {
+	* {
+		box-sizing: border-box;
+	}
+
+	.tdvb3DViewerBlock {
+		model-viewer {
 			display: inline-block;
 			--poster-color: transparent;
 		}

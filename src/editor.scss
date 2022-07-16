@@ -1,13 +1,13 @@
 $primaryColor: #4527a4;
 
 // Panel Body
-.bPlPanelBody{
-	.editImageHolder{
+.bPlPanelBody {
+	.editImageHolder {
 		position: relative;
 		min-height: 40px;
 		text-align: center;
-	
-		.mediaControl{
+
+		.mediaControl {
 			position: absolute;
 			text-align: center;
 			top: 50%;
@@ -16,8 +16,8 @@ $primaryColor: #4527a4;
 			border-radius: 5px;
 			width: fit-content;
 			z-index: 100;
-	
-			.btnControl{
+
+			.btnControl {
 				display: flex;
 				align-items: center;
 				justify-content: center;
@@ -25,19 +25,19 @@ $primaryColor: #4527a4;
 				padding: 0 10px;
 				border-radius: 3px;
 				width: max-content;
-			
-				button{
+
+				button {
 					color: $primaryColor;
 					font-weight: bold;
-	
-					&.btnRed{
+
+					&.btnRed {
 						color: red;
 					}
 				}
 			}
 		}
-	
-		.modelPreview{
+
+		.modelPreview {
 			width: 100%;
 			max-width: 100%;
 		}
@@ -45,8 +45,8 @@ $primaryColor: #4527a4;
 }
 
 // 3D Viewer
-.wp-block-tdvb-td-viewer{
-	.noModel{
+.wp-block-tdvb-td-viewer {
+	.noModel {
 		font-size: 32px;
 		color: $primaryColor;
 		text-align: center;
