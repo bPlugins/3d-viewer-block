@@ -2,8 +2,8 @@
 Contributors: abuhayat, charlescormier
 Donate link: https://gum.co/wpdonate/
 Tags: block, 3d, 3d model, 3d viewer, Gutenberg block
-Requires at least: 5.0+
-Tested up to: 6.0.1
+Requires at least: 5.3+
+Tested up to: 6.0.3
 Stable tag: 1.0.4
 Requires PHP: 7.1
 License: GPLv3 or later

@@ -1,15 +1,19 @@
 import { __ } from '@wordpress/i18n';
 import { useEffect, useRef } from '@wordpress/element';
 
+import { tabController } from '../../Components/Helper/functions';
+
 import Settings from './Settings';
 import Style from './Style';
 import TDViewer from './TDViewer';
 
 const Edit = props => {
-	const { className, attributes, setAttributes, clientId } = props;
+	const { className, attributes, setAttributes, clientId, isSelected } = props;
 	const { sourceType, model, modelLink, isTouchMove, isZoom, loadingType } = attributes;
 
 	useEffect(() => { clientId && setAttributes({ cId: clientId.substring(0, 10) }); }, [clientId]); // Set & Update clientId to cId
+
+	useEffect(() => tabController(), [isSelected]);
 
 	const tdvb3DViewerBlock = useRef(null);
 

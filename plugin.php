@@ -14,7 +14,7 @@
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // Constant
-define( 'TDVB_PLUGIN_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.4' );
+define( 'TDVB_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.4' );
 define( 'TDVB_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );
 
 // 3D Viewer Block
@@ -38,7 +38,7 @@ class TDVB3DViewerBlock{
 
 	function onInit() {
 		wp_register_style( 'tdvb-td-viewer-editor-style', plugins_url( 'dist/editor.css', __FILE__ ), [ 'wp-edit-blocks' ], TDVB_PLUGIN_VERSION ); // Backend Style
-		wp_register_style( 'tdvb-td-viewer-style', plugins_url( 'dist/style.css', __FILE__ ), [ 'wp-editor' ], TDVB_PLUGIN_VERSION ); // Both Style
+		wp_register_style( 'tdvb-td-viewer-style', plugins_url( 'dist/style.css', __FILE__ ), [], TDVB_PLUGIN_VERSION ); // Both Style
 
 		register_block_type( __DIR__, [
 			'editor_style'		=> 'tdvb-td-viewer-editor-style',
