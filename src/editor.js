@@ -3,10 +3,10 @@ import { registerBlockType } from '@wordpress/blocks';
 import metadata from '../block.json';
 import Edit from './Edit';
 import './editor.scss';
-import icons from './Const/icons';
+import { tDViewerIcon } from './utils/icons';
 
 registerBlockType(metadata, {
-	icon: icons.tDViewer,
+	icon: tDViewerIcon,
 
 	// Build in Functions
 	edit: Edit,

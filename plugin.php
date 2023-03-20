@@ -30,15 +30,16 @@ class TDVB3DViewerBlock{
 	}
 
 	function enqueueBlockAssets(){
-		echo wp_get_script_tag( [
-			'src'	=> TDVB_ASSETS_DIR . 'js/model-viewer.min.js',
-			'type'	=> 'module',
-		] );
+		echo wp_get_script_tag( [ 'src' => TDVB_ASSETS_DIR . 'js/model-viewer.min.js', 'type' => 'module' ] );
+
+		// wp_register_script('modelViewer', TDVB_ASSETS_DIR . 'js/model-viewer.min.js', ['jquery'], '1.0.0', true);
+		// wp_enqueue_script('modelViewer');
+		// wp_scripts()->add_data('modelViewer', 'type', 'module');
 	}
 
 	function onInit() {
-		wp_register_style( 'tdvb-td-viewer-editor-style', plugins_url( 'dist/editor.css', __FILE__ ), [ 'wp-edit-blocks' ], TDVB_PLUGIN_VERSION ); // Backend Style
-		wp_register_style( 'tdvb-td-viewer-style', plugins_url( 'dist/style.css', __FILE__ ), [], TDVB_PLUGIN_VERSION ); // Both Style
+		wp_register_style( 'tdvb-td-viewer-editor-style', plugins_url( 'dist/editor.css', __FILE__ ), [ 'tdvb-td-viewer-style' ], TDVB_PLUGIN_VERSION ); // Backend Style
+		wp_register_style( 'tdvb-td-viewer-style', plugins_url( 'dist/style.css', __FILE__ ), [], TDVB_PLUGIN_VERSION ); // Style
 
 		register_block_type( __DIR__, [
 			'editor_style'		=> 'tdvb-td-viewer-editor-style',
@@ -46,17 +47,17 @@ class TDVB3DViewerBlock{
 			'render_callback'	=> [$this, 'render'],
 		] ); // Register Block
 
-		wp_set_script_translations( 'tdvb_editor_script', '3d-viewer-block', plugin_dir_path( __FILE__ ) . 'languages' ); // Translate
+		wp_set_script_translations( 'tdvb-td-viewer-editor-script', '3d-viewer-block', plugin_dir_path( __FILE__ ) . 'languages' ); // Translate
 	}
 
 	function render( $attributes ){
 		extract( $attributes );
 
 		$className = $className ?? '';
-		$tdvbBlockClassName = 'wp-block-tdvb-td-viewer ' . $className . ' align' . $align;
+		$blockClassName = 'wp-block-tdvb-td-viewer ' . $className . ' align' . $align;
 
 		ob_start(); ?>
-		<div class='<?php echo esc_attr( $tdvbBlockClassName ); ?>' id='tdvb3DViewerBlock-<?php echo esc_attr( $cId ) ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'></div>
+		<div class='<?php echo esc_attr( $blockClassName ); ?>' id='tdvb3DViewerBlock-<?php echo esc_attr( $cId ) ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'></div>
 
 		<?php return ob_get_clean();
 	} // Render

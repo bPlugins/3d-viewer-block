@@ -1,6 +1,6 @@
-=== 3D Viewer Block - Display interactive 3D models on the web. ===
+=== 3D Viewer Block - Display interactive 3D models on WordPress. ===
 Contributors: abuhayat, charlescormier
-Donate link: https://gum.co/wpdonate/
+Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, 3d, 3d model, 3d viewer, Gutenberg block
 Requires at least: 5.3+
 Tested up to: 6.1.1
@@ -13,7 +13,17 @@ Embed 3D models. Display interactive 3D models within a few clicks.
 
 == Description ==
 
-Simple Yet Powerful 3D Viewer. Make your website look more interactive and visually appealing with 3D Viewer. This is a block plugin that will add a new block in the block (3D Viewer ) editor of WordPress. You can embed .glt, .gltF model file in post, page, widget areas. It comes with everything you need to make the most out of 3D. advertise your products interestingly
+Simple Yet Powerful 3D Viewer. Make your website look more interactive and visually appealing with 3D Viewer. This is a block plugin that will add a new block in the block (3D Viewer ) editor of WordPress. You can embed .glt, .gltF model file in post, page, widget areas. It comes with everything you need to make the most out of 3D. advertise your products interestingly.
+
+3D Viewer Block is a powerful and easy-to-use block plugin that allows you to display interactive 3D models in your WordPress posts and pages. With this plugin, you can embed 3D models in your content using the new Gutenberg editor, giving your users an engaging and immersive viewing experience.
+
+With 3D Viewer Block, you can upload 3D models in various file formats, including OBJ, STL, and GLB, and customize their appearance with a range of settings, such as lighting, background color, and camera controls. You can also choose from different viewing modes, including orbit, pan, and zoom, to give your users the best possible 3D viewing experience.
+
+The plugin includes an intuitive block interface that simplifies the process of adding 3D models to your content. Simply select the 3D Viewer Block from the Gutenberg block library, upload your model, customize the settings to your liking, and you're done!
+
+3D Viewer Block is optimized for mobile devices and supports touch controls, making it easy for your users to interact with your 3D content on their smartphones and tablets. The plugin is also compatible with WooCommerce, allowing you to showcase 3D models of your products in a stunning and engaging way.
+
+Overall, 3D Viewer Block is a versatile and powerful block plugin that can help you showcase 3D content in your WordPress posts and pages with ease. Try it out today and take your content to the next level!
 
 = For whom = 
 * Creative Designer and Agencies. 
@@ -53,15 +63,15 @@ Simple Yet Powerful 3D Viewer. Make your website look more interactive and visua
 
 = ⭐ Check out our other WordPress Plugins- =
 
-🔥 **[Html5 Audio Player](https://audioplayerwp.com/)** – Best audio player plugin for WordPress.
+🔥 **[Html5 Audio Player](https://bplugins.com/products/html5-audio-player)** – Best audio player plugin for WordPress.
 
-🔥 **[Html5 Video Player](https://wpvideoplayer.com/)** – Best video player plugin for WordPress.
+🔥 **[Html5 Video Player](https://bplugins.com/products/html5-video-player)** – Best video player plugin for WordPress.
 
-🔥 **[PDF Poster](http://pdfposter.com/)** – A fully-featured PDF Viewer Plugin for WordPress.
+🔥 **[PDF Poster](https://bplugins.com/products/pdf-poster)** – A fully-featured PDF Viewer Plugin for WordPress.
 
-🔥 **[StreamCast](https://wordpress.org/plugins/streamcast)** – A fully-featured Radio Player Plugin for WordPress.
+🔥 **[StreamCast](https://bplugins.com/products/streamcast-radio-player)** – A fully-featured Radio Player Plugin for WordPress.
 
-🔥 **[3D Viewer](https://3d-viewer.bplugins.com/)** – Display interactive 3D models on the webs.
+🔥 **[3D Viewer](https://bplugins.com/products/3d-viewer)** – Display interactive 3D models on the webs.
 
 
 == Installation ==

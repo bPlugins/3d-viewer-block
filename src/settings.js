@@ -5,9 +5,9 @@ import { PanelBody, PanelRow, TextControl, ToggleControl, SelectControl, __exper
 // Settings Components
 import Title from '../../Components/Title';
 import BtnGroup from '../../Components/BtnGroup';
+import { pxUnit, perUnit, emUnit } from '../../Components/Helper/options';
 
-import options from './Const/options';
-const { sourceTypes, loadingTypes, pxUnit, perUnit, emUnit } = options;
+import { sourceTypes, loadingTypes } from './utils/options';
 
 const Settings = ({ attributes, setAttributes }) => {
 	const { alignment, sourceType, model, modelLink, width, height, isTouchMove, isZoom, loadingType } = attributes;
@@ -16,7 +16,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 	return <>
 		<InspectorControls>
-			<PanelBody className='bPlPanelBody help' title={__('Help', '3d-viewer-block')}>
+			<PanelBody className='bPlPanelBody help' title={__('Help', '3d-viewer-block')} initialOpen={false}>
 				<div className='helpItem'>
 					<a href='https://bblockswp.com/docs/3d-viewer-block/' target='_blank' rel='noreferrer'><Dashicon icon='book' />{__('Read Documentation', '3d-viewer-block')}</a>
 				</div>
@@ -60,10 +60,10 @@ const Settings = ({ attributes, setAttributes }) => {
 					<TextControl value={modelLink} onChange={val => setAttributes({ modelLink: val })} />
 				</>}
 
-				<UnitControl className='mt20' label={__('Width:', '3d-viewer-block')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit, perUnit, emUnit]} />
+				<UnitControl className='mt20' label={__('Width:', '3d-viewer-block')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 				<small>{__('Keep width 0, to auto width.', '3d-viewer-block')}</small>
 
-				<UnitControl className='mt20' label={__('Height:', '3d-viewer-block')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit, perUnit, emUnit]} />
+				<UnitControl className='mt20' label={__('Height:', '3d-viewer-block')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 				<small>{__('Keep height 0, to 350px height.', '3d-viewer-block')}</small>
 
 				<ToggleControl className='mt20' label={__('Controls via mouse/touch', '3d-viewer-block')} checked={isTouchMove} onChange={val => setAttributes({ isTouchMove: val })} />
@@ -74,7 +74,7 @@ const Settings = ({ attributes, setAttributes }) => {
 				</>}
 
 				<PanelRow className='mt20'>
-					<Title className=''>{__('Loading Type:', 'b-blocks')}</Title>
+					<Title className=''>{__('Loading Type:', '3d-viewer-block')}</Title>
 					<SelectControl value={loadingType} onChange={val => setAttributes({ loadingType: val })} options={loadingTypes} />
 				</PanelRow>
 			</PanelBody>
