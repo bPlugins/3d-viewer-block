@@ -3,8 +3,8 @@ Contributors: abuhayat, charlescormier
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, 3d, 3d model, 3d viewer, Gutenberg block
 Requires at least: 5.3+
-Tested up to: 6.2
-Stable tag: 1.0.4
+Tested up to: 6.2.2
+Stable tag: 1.0.5
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -13,7 +13,7 @@ Embed 3D models. Display interactive 3D models within a few clicks.
 
 == Description ==
 
-Simple Yet Powerful 3D Viewer. Make your website look more interactive and visually appealing with 3D Viewer. This is a block plugin that will add a new block in the block (3D Viewer ) editor of WordPress. You can embed .glt, .gltF model file in post, page, widget areas. It comes with everything you need to make the most out of 3D. advertise your products interestingly.
+Simple Yet Powerful 3D Viewer. Make your website look more interactive and visually appealing with 3D Viewer. This is a block plugin that will add a new block in the block (3D Viewer ) editor of WordPress. You can embed .glt, .gltF model file in post, page, and widget areas. It comes with everything you need to make the most out of 3D. advertise your products interestingly.
 
 3D Viewer Block is a powerful and easy-to-use block plugin that allows you to display interactive 3D models in your WordPress posts and pages. With this plugin, you can embed 3D models in your content using the new Gutenberg editor, giving your users an engaging and immersive viewing experience.
 
@@ -28,8 +28,8 @@ Overall, 3D Viewer Block is a versatile and powerful block plugin that can help 
 = For whom = 
 * Creative Designer and Agencies. 
 * Trainer / Course Creators
-* E-commerce Site who wanna display their products with 3D. 
-* Web designer / developer
+* E-commerce sites that want to display their products in 3D.
+* Web designer/developer
 * Real estate
 
 
@@ -37,16 +37,15 @@ Overall, 3D Viewer Block is a versatile and powerful block plugin that can help 
 
 
 = Features =
-- **Fully Customizable**: All the options you need to arrange the showcase to your liking are available here.
 - **Controls**: Controls via mouse/touch
-- **Responsive**: Works great with any devices. 
-- **External Source**: Use models from others cloud storage. 
+- **Responsive**: Works great with any device. 
+- **External Source**: Use models from other cloud storage. 
 
 
 = How to use =
-- First install the 3D Viewer Block plugin
-- Add the 3D Viewer block from the block category called "Widgets" in Gutenberg editor.
-- You can change block settings from the right side settings sidebar.
+- First, install the 3D Viewer Block plugin
+- Add the 3D Viewer block from the block category called "Widgets" in the Gutenberg editor.
+- You can change block settings from the right-side settings sidebar.
 - Enjoy!
 
 * For installation help click on Installation Tab
@@ -123,6 +122,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.0.5 =
+* Change the file uploading system
+
 = 1.0.4 =
 * Add translate feature
 
@@ -141,6 +143,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 1.0.5 =
+* Change the file uploading system
 
 = 1.0.4 =
 * Add translate feature

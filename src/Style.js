@@ -7,7 +7,7 @@ const Style = ({ attributes, clientId }) => {
 			text-align: ${alignment};
 		}
 		#tdvb3DViewerBlock-${clientId} .tdvb3DViewerBlock model-viewer{
-			width: ${'0px' === width || '0%' === width || '0em' === width ? 'auto' : width};
+			width: ${['0px', '0%', '0em'].includes(width) ? 'auto' : width};
 			height: ${'0px' === height || '0%' === height || '0em' === height ? '350px' : height};
 		}
 		`.replace(/\s+/g, ' ')

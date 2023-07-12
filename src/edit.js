@@ -1,7 +1,7 @@
+import { useEffect, useRef } from 'react';
 import { __ } from '@wordpress/i18n';
-import { useEffect, useRef } from '@wordpress/element';
 
-import { tabController } from '../../Components/Helper/functions';
+import { tabController } from '../../Components/utils/functions';
 
 import Settings from './Settings';
 import Style from './Style';
@@ -43,7 +43,7 @@ const Edit = props => {
 		<div className={className} id={`tdvb3DViewerBlock-${clientId}`}>
 			<Style attributes={attributes} clientId={clientId} />
 
-			{'upload' === sourceType && !model.url ? <p className='noModel'>{__('Please, upload Model or enter Model Link first!', '3d-viewer-block')}</p> : ''}
+			{'upload' === sourceType && !model.url ? <p className='noModel'>{__('Please, upload Model or enter Model Link first!', 'model-viewer')}</p> : ''}
 
 			<TDViewer attributes={attributes} ref={tdvb3DViewerBlock} />
 		</div >

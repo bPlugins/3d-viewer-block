@@ -16,7 +16,8 @@ module.exports = {
 	],
 	'globals': {
 		'wp': 'readonly',
-		'jQuery': 'readonly'
+		'jQuery': 'readonly',
+		'bp3dBlock': 'readonly'
 	},
 	'parserOptions': {
 		'ecmaFeatures': {

@@ -9,7 +9,7 @@
 		"3d model",
 		"3d viewer"
 	],
-	"textdomain": "3d-viewer-block",
+	"textdomain": "model-viewer",
 	"attributes": {
 		"align": {
 			"type": "string",
@@ -31,13 +31,13 @@
 			"type": "object",
 			"default": {
 				"id": null,
-				"url": "https://modelviewer.dev/assets/ShopifyModels/ToyTrain.glb",
+				"url": "",
 				"title": ""
 			}
 		},
 		"modelLink": {
 			"type": "string",
-			"default": "https://modelviewer.dev/assets/ShopifyModels/ToyTrain.glb"
+			"default": ""
 		},
 		"width": {
 			"type": "string",
@@ -73,6 +73,5 @@
 			"sourceType": "link"
 		}
 	},
-	"editorScript": "file:dist/editor.js",
-	"script": "file:dist/script.js"
+	"editorScript": "file:../dist/editor.js"
 }
