@@ -6,21 +6,22 @@ import { PanelBody, PanelRow, ToggleControl, SelectControl, __experimentalUnitCo
 import { Label, HelpPanel, InlineDetailMediaUpload } from '../../Components';
 import { pxUnit, perUnit, emUnit } from '../../Components/utils/options';
 
-// import useWPAjaxQuery from './hooks/useWPAjaxQuery';
+import useWPAjaxQuery from './hooks/useWPAjaxQuery';
 import { loadingTypes } from './utils/options';
 
 const Settings = ({ attributes, setAttributes }) => {
 	const { alignment, model, width, height, isTouchMove, isZoom, loadingType } = attributes;
 
-	// const { data: proInfo, isLoading } = useWPAjaxQuery(bp3dBlock?.ajaxURL, { action: 'bp3d_pipe_checker', _wpnonce: bp3dBlock?.nonce });
+	const { data, isLoading } = useWPAjaxQuery(bp3dBlock?.ajaxURL, { action: 'bp3d_pipe_checker', _wpnonce: bp3dBlock?.nonce });
+	const isPremium = !isLoading && data?.isPipe;
 
 	const onModelSelect = ({ id, url, title }) => setAttributes({ model: { ...model, id, url, title } });
 
 	return <>
 		<InspectorControls>
-			<div className='tdvbInspectorInfo'>
-				Need more block like this? Checkout the bundle ➡ <a href='https://wordpress.org/plugins/b-blocks' target='_blank' rel='noopener noreferrer'>B Blocks</a>
-			</div>
+			{!isPremium && <div className='tdvbInspectorInfo'>
+				Upgrade to pro version to get more options ➡ <a href='https://bplugins.com/products/3d-viewer' target='_blank' rel='noopener noreferrer'>Upgrade Now</a>
+			</div>}
 
 			<HelpPanel slug='3d-viewer-block' docsLink='https://bblockswp.com/docs/3d-viewer-block' />
 

@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: 3D Viewer Block 1.0.6\n"
+"Project-Id-Version: 3D Viewer Block 1.0.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/3d-viewer-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-07-17T06:16:47+00:00\n"
+"POT-Creation-Date: 2023-07-19T15:59:13+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: model-viewer\n"
@@ -31,97 +31,97 @@ msgid "http://bplugins.com"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:611
+#: dist/editor.js:648
 msgid "Upload"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:612
+#: dist/editor.js:649
 msgid "Link"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:616
+#: dist/editor.js:653
 msgid "Auto"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:617
+#: dist/editor.js:654
 msgid "Lazy"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:618
+#: dist/editor.js:655
 msgid "Eager"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:782
+#: dist/editor.js:685
 msgid "3D Model Settings"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:788
+#: dist/editor.js:691
 msgid "Width:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:789
+#: dist/editor.js:692
 msgid "Keep width 0, to auto width."
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:791
+#: dist/editor.js:694
 msgid "Height:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:792
+#: dist/editor.js:695
 msgid "Keep height 0, to 350px height."
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:794
+#: dist/editor.js:697
 msgid "Controls via mouse/touch"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:797
+#: dist/editor.js:700
 msgid "Zoom"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:798
+#: dist/editor.js:701
 msgid "Enable 'Controls via mouse/touch' to work Zoom!"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:802
+#: dist/editor.js:705
 msgid "Loading Type:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:812
+#: dist/editor.js:715
 msgid "Edit 3D Model:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:817
+#: dist/editor.js:720
 msgid "3D Model in left"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:818
+#: dist/editor.js:721
 msgid "3D Model in center"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:819
+#: dist/editor.js:722
 msgid "3D Model in right"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:902
+#: dist/editor.js:805
 msgid "Please, upload Model or enter Model Link first!"
 msgstr ""
 
