@@ -2,7 +2,7 @@
 /**
  * Plugin Name: 3D Viewer Block
  * Description: Display interactive 3D models on the web
- * Version: 1.0.7
+ * Version: 1.0.8
  * Author: bPlugins LLC
  * Author URI: http://bplugins.com
  * License: GPLv3
@@ -14,7 +14,9 @@
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // Constant
-define( 'BP3D_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.7' );
+if ( !defined( 'BP3D_VERSION' ) ) {
+    define( 'BP3D_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.8' );
+}
 define( 'TDVB_DIR', plugin_dir_url( __FILE__ ) );
 
 // 3D Viewer Block
