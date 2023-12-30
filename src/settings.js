@@ -1,9 +1,9 @@
 import { __ } from '@wordpress/i18n';
-import { InspectorControls, BlockControls, AlignmentToolbar, MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
-import { PanelBody, PanelRow, ToggleControl, SelectControl, __experimentalUnitControl as UnitControl, ToolbarGroup, ToolbarButton, Notice } from '@wordpress/components';
+import { InspectorControls, BlockControls, AlignmentToolbar } from '@wordpress/block-editor';
+import { PanelBody, PanelRow, ToggleControl, SelectControl, __experimentalUnitControl as UnitControl, Notice } from '@wordpress/components';
 
 // Settings Components
-import { Label, HelpPanel, InlineDetailMediaUpload } from '../../Components';
+import { Label, HelpPanel, InlineDetailMediaUpload, MediaEditControl } from '../../Components';
 import { pxUnit, perUnit, emUnit } from '../../Components/utils/options';
 
 import useWPAjaxQuery from './hooks/useWPAjaxQuery';
@@ -54,11 +54,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 
 		<BlockControls>
-			{model?.url && <ToolbarGroup className='bPlToolbar'>
-				<MediaUploadCheck>
-					<MediaUpload allowedTypes={['model/gltf-binary']} value={model?.id} onSelect={onModelSelect} render={({ open }) => <ToolbarButton label={__('Edit 3D Model:', 'model-viewer')} icon='edit' onClick={open} />} />
-				</MediaUploadCheck>
-			</ToolbarGroup>}
+			<MediaEditControl label={__('Edit 3D Model:', 'model-viewer')} icon='edit' types={['model/gltf-binary']} value={model} onChange={onModelSelect} />
 
 			<AlignmentToolbar value={alignment} onChange={val => setAttributes({ alignment: val })} describedBy={__('3D Model Alignment')} alignmentControls={[
 				{ title: __('3D Model in left', 'model-viewer'), align: 'left', icon: 'align-left' },
