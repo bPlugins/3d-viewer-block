@@ -1,9 +1,9 @@
 === 3D Viewer Block - Display interactive 3D models on WordPress. ===
-Contributors: abuhayat, charlescormier
+Contributors: bplugins, abuhayat, charlescormier
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, 3d, 3d model, 3d viewer, Gutenberg block
 Requires at least: 6.2+
-Tested up to: 6.4.3
+Tested up to: 6.5.2
 Stable tag: 1.0.8
 Requires PHP: 7.1
 License: GPLv3 or later
@@ -52,7 +52,7 @@ Overall, 3D Viewer Block is a versatile and powerful block plugin that can help 
 
 
 = Feedback =
-- Did you like this plugin? Dislike it? Have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
+- Did you like this plugin? Dislike it? Do you have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
 
 
 = ⭐ Check out the Parent Plugin of this plugin- =

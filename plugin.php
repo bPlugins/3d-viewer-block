@@ -3,8 +3,8 @@
  * Plugin Name: 3D Viewer Block
  * Description: Display interactive 3D models on the web
  * Version: 1.0.8
- * Author: bPlugins LLC
- * Author URI: http://bplugins.com
+ * Author: bPlugins
+ * Author URI: https://bplugins.com
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: model-viewer
