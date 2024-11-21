@@ -19,7 +19,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 	return <>
 		<InspectorControls>
-			{!isPremium && <div className='tdvbInspectorInfo'>
+			{!isPremium && <div className='bPlInspectorInfo'>
 				Upgrade to pro version to get more options ➡ <a href='https://bplugins.com/products/3d-viewer' target='_blank' rel='noopener noreferrer'>Upgrade Now</a>
 			</div>}
 
