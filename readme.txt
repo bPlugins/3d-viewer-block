@@ -3,7 +3,7 @@ Contributors: bplugins, abuhayat, charlescormier
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, 3d, 3d model, 3d viewer, Gutenberg block
 Requires at least: 6.5+
-Tested up to: 6.7.1
+Tested up to: 6.7.2
 Stable tag: 1.0.8
 Requires PHP: 7.1
 License: GPLv3 or later
@@ -150,4 +150,4 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Performance upgrade
 
 = 1.0.0 =
-* Initial Release
+* Initial Release.
