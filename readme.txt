@@ -1,4 +1,4 @@
-=== 3D Viewer Block - Display interactive 3D models on WordPress. ===
+=== 3D Viewer Block – Interactive 3D Model Display ===
 Contributors: bplugins, abuhayat, charlescormier
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, 3d, 3d model, 3d viewer, Gutenberg block
