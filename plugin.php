@@ -15,7 +15,7 @@ if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // Constant
 if ( !defined( 'BP3D_VERSION' ) ) {
-	define( 'BP3D_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.8' );
+	define( 'BP3D_VERSION', isset( $_SERVER['HTTP_HOST'] ) && ( 'localhost' === $_SERVER['HTTP_HOST'] || 'plugins.local' === $_SERVER['HTTP_HOST'] ) ? time() : '1.0.8' );
 }
 define( 'TDVB_DIR', plugin_dir_url( __FILE__ ) );
 
