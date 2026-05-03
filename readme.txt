@@ -2,14 +2,14 @@
 Contributors: bplugins, abuhayat, charlescormier
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, 3d, 3d model, 3d viewer, Gutenberg block
-Requires at least: 6.5+
+Requires at least: 6.5
 Tested up to: 6.9
-Stable tag: 1.0.8
+Stable tag: 1.1.0
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Embed 3D models. Display interactive 3D models within a few clicks.
+Embed 3D models. Display interactive 3D models within a few clicks using the Gutenberg Editor.
 
 == Description ==
 
@@ -124,6 +124,13 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.1.0 - 03 May 2026 =
+* Refactor: Migrate to modern WordPress 6.5 Script Modules API.
+* Performance: Significant improvement in page load speed by removing React from the frontend.
+* Architecture: Modularize codebase and implement namespaces.
+* Security: Strengthen file upload validation.
+* Optimization: Improve inline style handling and block properties.
+
 = 1.0.8 =
 * Fix issue
 
@@ -140,7 +147,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Add translate feature
 
 = 1.0.3 =
-* Reduce PHP Code
+* Reduce PHP Code.
 * Performance Improvement
 
 = 1.0.2 =

@@ -1,23 +1,22 @@
 import { useEffect, useRef } from 'react';
-import { render } from 'react-dom';
+import { createRoot } from 'react-dom/client';
 
 import './style.scss';
-import Style from './Style';
-import TDViewer from './TDViewer';
+import Style from './Components/Common/Style';
+import TDViewer from './Components/Common/TDViewer';
 
-// 3D Viewer
 document.addEventListener('DOMContentLoaded', () => {
-	const allTDViewer = document.querySelectorAll('.wp-block-tdvb-td-viewer');
-	allTDViewer.forEach(tDViewer => {
-		const attributes = JSON.parse(tDViewer.dataset.attributes);
+	const tDViewerEls = document.querySelectorAll('.wp-block-tdvb-td-viewer');
+	tDViewerEls.forEach(tdViewerEl => {
+		const attributes = JSON.parse(tdViewerEl.dataset.attributes);
 
-		render(<>
-			<Style attributes={attributes} clientId={attributes.cId} />
+		createRoot(tdViewerEl).render(<>
+			<Style attributes={attributes} id={tdViewerEl.id} />
 
 			<RenderTDViewer attributes={attributes} />
-		</>, tDViewer);
+		</>);
 
-		tDViewer?.removeAttribute('data-attributes');
+		tdViewerEl?.removeAttribute('data-attributes');
 	});
 });
 

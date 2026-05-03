@@ -2,12 +2,12 @@
 /**
  * Plugin Name: 3D Viewer Block
  * Description: Display interactive 3D models on the web
- * Version: 1.0.8
+ * Version: 1.1.0
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
- * Text Domain: model-viewer
+ * Text Domain: 3d-viewer
  */
 
 // ABS PATH
@@ -15,82 +15,31 @@ if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // Constant
 if ( !defined( 'BP3D_VERSION' ) ) {
-	define( 'BP3D_VERSION', isset( $_SERVER['HTTP_HOST'] ) && ( 'localhost' === $_SERVER['HTTP_HOST'] || 'plugins.local' === $_SERVER['HTTP_HOST'] ) ? time() : '1.0.8' );
+	define( 'BP3D_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '1.1.0' );
 }
-define( 'TDVB_DIR', plugin_dir_url( __FILE__ ) );
+define( 'TDVB_DIR_URL', plugin_dir_url( __FILE__ ) );
 
-// 3D Viewer Block
-class TDVB3DViewerBlock{
-	function __construct(){
-		add_action( 'enqueue_block_assets', [$this, 'enqueueBlockAssets'] );
-		add_filter( 'script_loader_tag', [$this, 'scriptLoaderTag'], 10, 3 );
-		add_action('wp_ajax_bp3d_pipe_checker', [$this, 'bp3d_pipe_checker']);
+if( !class_exists( 'TDVB3DPlugin' ) ){
+	include_once 'includes/UploadMimes.php';
 
-		add_filter( 'upload_mimes', [$this, 'uploadMimes'] );
-		if ( version_compare( $GLOBALS['wp_version'], '5.1' ) >= 0 ) {
-			add_filter( 'wp_check_filetype_and_ext', [$this, 'wpCheckFiletypeAndExt'], 10, 5 );
-		} else { add_filter( 'wp_check_filetype_and_ext', [$this, 'wpCheckFiletypeAndExt'], 10, 4 ); }
-	}
-
-	function enqueueBlockAssets(){
-		wp_register_script( 'bp3d-model-viewer', TDVB_DIR . 'assets/js/model-viewer.min.js', [], BP3D_VERSION, true );
-	}
-
-	function scriptLoaderTag( $tag, $handle, $src ){
-		if ( 'bp3d-model-viewer' !== $handle ) {
-			return $tag;
-		}
-		$tag = '<script type="module" src="' . esc_url( $src ) . '"></script>';
-		return $tag;
-	}
-	
-	function bp3d_pipe_checker(){
-		$nonce = $_GET['_wpnonce'];
-
-		if( !wp_verify_nonce( $nonce, 'wp_ajax' ) ){
-			echo wp_send_json( [
-				'success' => false
-			] );
-			wp_die();
+	class TDVB3DPlugin{
+		function __construct(){
+			add_action( 'init', [ $this, 'onInit' ] );
+			add_action( 'enqueue_block_assets', [$this, 'enqueueBlockAssets'] );
+			add_action( 'enqueue_block_editor_assets', [$this, 'enqueueBlockEditorAssets'] );
 		}
 
-		echo wp_send_json( [
-			'data' => [
-				'isPipe' => false
-			]
-		] );
-		wp_die();
-	}
-
-	//Allow some additional file types for upload
-	function uploadMimes( $mimes ) {
-		// New allowed mime types.
-		$mimes['glb'] = 'model/gltf-binary';
-		$mimes['gltf'] = 'model/gltf-binary';
-		return $mimes;
-	}
-	function wpCheckFiletypeAndExt( $data, $file, $filename, $mimes, $real_mime=null ){
-		// If file extension is 2 or more 
-		$f_sp = explode( '.', $filename );
-		$f_exp_count = count( $f_sp );
-
-		if( $f_exp_count <= 1 ){
-			return $data;
-		}else{
-			$f_name = $f_sp[0];
-			$ext = $f_sp[$f_exp_count - 1];
+		function onInit(){
+			register_block_type( __DIR__ . '/build' );
 		}
 
-		if( $ext == 'glb' || $ext == 'gltf' ){
-			$type = 'model/gltf-binary';
-			$proper_filename = '';
-			return compact('ext', 'type', 'proper_filename');
-		}else {
-			return $data;
+		function enqueueBlockAssets(){
+			wp_register_script_module( 'bp3d-model-viewer', TDVB_DIR_URL . 'public/js/model-viewer.min.js', [], BP3D_VERSION );
+		}
+
+		function enqueueBlockEditorAssets(){
+			wp_enqueue_script_module( 'bp3d-model-viewer' );
 		}
 	}
+	new TDVB3DPlugin;
 }
-new TDVB3DViewerBlock;
-
-// Require files
-require_once plugin_dir_path( __FILE__ ) . 'inc/block.php';
