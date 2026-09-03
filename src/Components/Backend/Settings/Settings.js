@@ -2,7 +2,10 @@ import { __ } from '@wordpress/i18n';
 import { InspectorControls, BlockControls, AlignmentToolbar } from '@wordpress/block-editor';
 import { PanelBody, PanelRow, ToggleControl, SelectControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
-import { Label, HelpPanel, InlineDetailMediaUpload, MediaEditControl, Notice } from '../../../../../bpl-tools/Components';
+import Label from '../../../../../bpl-tools/Components/Label/Label';
+import HelpPanel from '../../../../../bpl-tools/Components/HelpPanel/HelpPanel';
+import { InlineDetailMediaUpload, MediaEditControl } from '../../../../../bpl-tools/Components/MediaControl/MediaControl';
+import Notice from '../../../../../bpl-tools/Components/Notice';
 import { pxUnit, perUnit, emUnit } from '../../../../../bpl-tools/utils/options';
 
 import { loadingTypes } from '../../../utils/options';

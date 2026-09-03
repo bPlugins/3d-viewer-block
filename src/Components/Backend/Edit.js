@@ -3,6 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { useBlockProps } from '@wordpress/block-editor';
 
 import { tabController } from '../../../../bpl-tools/utils/functions';
+import useIframeAssetSync from '../../../../bpl-tools/hooks/useIframeAssetSync';
 
 import Settings from './Settings/Settings';
 import Style from '../Common/Style';
@@ -11,6 +12,8 @@ import TDViewer from '../Common/TDViewer';
 const Edit = props => {
 	const { attributes, setAttributes, isSelected } = props;
 	const { sourceType, model, modelLink, isTouchMove, isZoom, loadingType } = attributes;
+
+	useIframeAssetSync(['tdvb-td-viewer-editor-style-css']);
 
 	useEffect(() => tabController(), [isSelected]);
 
