@@ -1,16 +1,21 @@
 import { forwardRef } from 'react';
+import { __ } from '@wordpress/i18n';
 
+import { viewerVars, viewerClasses } from '../../utils/viewer';
+import Controls from './Controls';
+
+/**
+ * Editor preview wrapper. Mirrors the markup of render.php. The <model-viewer> element itself is
+ * created imperatively by Edit.js inside the ref'd slot, because the web component does not pick
+ * up attribute changes reliably through React. bindViewer shows and hides the failure message.
+ */
 const TDViewer = ({ attributes }, ref) => {
-	const { sourceType, model, modelLink, loadingType } = attributes;
+	return <div className={viewerClasses(attributes)} style={viewerVars(attributes)}>
+		<div className='tdvbViewerSlot' ref={ref} />
 
-	return <div className='tdvb3DViewerBlock' ref={ref}>
-		<model-viewer
-			src={'upload' === sourceType ? model?.url : modelLink}
-			alt={'upload' === sourceType ? model?.title : ''}
-			camera-controls
-			loading={loadingType}
-			auto-rotate
-		></model-viewer>
-	</div>
-}
+		<Controls attributes={attributes} />
+
+		<p className='tdvbLoadError' role='alert' hidden>{__('The 3D model could not be loaded.', '3d-viewer')}</p>
+	</div>;
+};
 export default forwardRef(TDViewer);

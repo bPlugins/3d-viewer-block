@@ -1,20 +1,400 @@
 $primaryColor: #146EF5;
 
 .wp-block-tdvb-td-viewer {
-	.noModel {
-		font-size: 32px;
-		color: $primaryColor;
-		text-align: center;
-		position: absolute;
-		width: 100%;
-		height: 100%;
-		top: 50%;
-		left: 50%;
-		transform: translate(-50%, -50%);
+	.tdvbPlaceholder {
 		display: flex;
+		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		margin: 0;
-		z-index: 1;
+		box-sizing: border-box;
+		min-height: 350px;
+		padding: 40px 24px;
+		background: #F7FAFF;
+		border: 1px dashed #BFD3F7;
+		border-radius: 12px;
+		text-align: center;
+
+		* {
+			box-sizing: border-box;
+		}
+
+		&__icon {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 56px;
+			height: 56px;
+			margin-bottom: 14px;
+			background: #E3EEFF;
+			border-radius: 50%;
+
+			svg {
+				width: 28px;
+				height: 28px;
+				fill: $primaryColor;
+			}
+		}
+
+		&__title {
+			margin: 0;
+			color: #1E1B39;
+			font-size: 18px;
+			font-weight: 600;
+			line-height: 1.3;
+		}
+
+		&__hint {
+			margin: 6px 0 20px;
+			color: #6B7280;
+			font-size: 13px;
+			line-height: 1.5;
+		}
+
+		&__controls {
+			display: flex;
+			gap: 8px;
+			width: 100%;
+			max-width: 520px;
+
+			.components-base-control {
+				flex: 1 1 auto;
+				min-width: 0;
+			}
+
+			.components-text-control__input {
+				height: 36px;
+				border-radius: 6px;
+			}
+
+			.components-button {
+				height: 36px;
+				flex: 0 0 auto;
+			}
+
+			@media (max-width: 600px) {
+				flex-wrap: wrap;
+
+				.components-base-control {
+					flex-basis: 100%;
+				}
+			}
+		}
+
+		&__note {
+			margin-top: 14px;
+			color: #9CA3AF;
+			font-size: 11px;
+			letter-spacing: 0.02em;
+			text-transform: uppercase;
+		}
 	}
+}
+
+// Upload button in the sidebar media fields: the dashicon inherits the editor's dark text color
+// on top of the blue primary button, so force it white.
+.tdvbMediaUpload .bPlInlineMediaUpload .components-button.button-primary {
+	color: #fff;
+
+	.dashicon,
+	.dashicons,
+	svg {
+		color: #fff;
+		fill: #fff;
+	}
+}
+
+// Sidebar: segmented tabs, card panels, list-style rows. Scoped so bpl-tools' shared panel
+// styles (blue open-state border) are overridden only inside this block's inspector.
+.tdvbTabPanel {
+	$border: #e6e8ec;
+	$borderOpen: #c9dbfb;
+	$ink: #1e1b39;
+	$muted: #6b7280;
+	$soft: #f5f8ff;
+	$line: #eef0f3;
+	$gutter: 14px;
+
+	// Tabs
+	.components-tab-panel__tabs {
+		display: flex;
+		gap: 4px;
+		margin: 12px 0;
+		padding: 4px;
+		border: 0;
+		border-radius: 0;
+		background: #f0f1f3;
+
+		button {
+			flex: 1;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			padding: 7px 0;
+			border: 0;
+			border-radius: 0;
+			background: transparent;
+			color: $muted;
+			font-size: 13px;
+			font-weight: 500;
+			line-height: 1.2;
+			text-align: center;
+			cursor: pointer;
+			transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+
+			&:hover {
+				color: $ink;
+			}
+
+			&.active {
+				background: #fff;
+				color: $primaryColor;
+				box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08), 0 0 0 1px rgba(16, 24, 40, 0.04);
+			}
+
+			&:focus-visible {
+				box-shadow: 0 0 0 2px rgba($primaryColor, 0.35);
+				outline: none;
+			}
+		}
+	}
+
+	.components-tab-panel__tab-content {
+		padding: 0;
+	}
+
+	// Cards
+	.components-panel__body.bPlPanelBody {
+		margin: 0 0 10px !important;
+		padding: 0 $gutter $gutter;
+		border: 1px solid $border;
+		border-radius: 0;
+		background: #fff;
+		box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+		transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+		&:last-child {
+			margin-bottom: 0 !important;
+		}
+
+		&:not(.is-opened) {
+			padding-bottom: 0;
+		}
+
+		// Header bleeds to the card edges
+		> .components-panel__body-title {
+			margin: 0 (-$gutter);
+			border: 0;
+			background: #fff;
+			border-radius: 0;
+
+			&:hover {
+				background: #f8f9fb;
+				color: $ink;
+			}
+
+			button {
+				position: relative;
+				display: flex;
+				align-items: center;
+				justify-content: flex-start;
+				width: 100%;
+				min-height: 44px;
+				padding: 0 36px 0 $gutter;
+				color: $ink;
+				font-size: 13px;
+				font-weight: 600;
+				letter-spacing: 0.01em;
+				text-align: left;
+
+				// bpl-tools gives the button's last child margin-left:auto; the chevron is
+				// absolutely positioned here, so no child should be pushed.
+				> * {
+					margin-left: 0 !important;
+				}
+			}
+
+			.components-panel__arrow {
+				position: absolute;
+				right: 12px;
+				top: 50%;
+				transform: translateY(-50%);
+				color: $muted;
+			}
+		}
+
+		&.is-opened {
+			border-color: $borderOpen;
+			box-shadow: 0 1px 3px rgba(20, 110, 245, 0.08);
+
+			> .components-panel__body-title {
+				background: $soft;
+				border-bottom: 1px solid #e3ebfb;
+				margin-bottom: 4px;
+
+				&:hover {
+					background: $soft;
+				}
+
+				button,
+				.components-panel__arrow {
+					color: $primaryColor;
+				}
+			}
+		}
+	}
+
+	// Toggle rows: label left, switch right, hairline between rows
+	.components-toggle-control {
+		margin: 0 !important;
+		padding: 10px 0;
+		border-bottom: 1px solid $line;
+
+		&:last-child,
+		&:has(+ :not(.components-toggle-control)) {
+			border-bottom: 0;
+		}
+
+		.components-base-control__field {
+			margin: 0;
+		}
+
+		// WordPress sets these variables inline on the HStack, so !important is required.
+		.components-h-stack {
+			--wp-components-flex-direction: row-reverse !important;
+			--wp-components-flex-justify: space-between !important;
+			--wp-components-flex-gap: 12px !important;
+		}
+
+		.components-toggle-control__label {
+			margin: 0;
+			color: $ink;
+			font-size: 13px;
+			line-height: 1.4;
+		}
+
+		.components-form-toggle {
+			margin: 0;
+			flex: 0 0 auto;
+		}
+	}
+
+	// Panel title with icon
+	.tdvbPanelTitle {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+
+		svg {
+			width: 16px;
+			height: 16px;
+			color: $muted;
+			flex: 0 0 auto;
+			// Core fills SVGs inside panel toggles; these are outline icons.
+			fill: none !important;
+			stroke: currentColor;
+		}
+	}
+
+	.is-opened .tdvbPanelTitle svg {
+		color: $primaryColor;
+	}
+
+	// Label + control rows (Loading Type, Position, Device)
+	.components-panel__row {
+		justify-content: space-between;
+		gap: 12px;
+		min-height: 36px;
+		margin-top: 10px;
+
+		> label,
+		> .bPlLabel {
+			flex: 0 0 auto;
+			color: $ink;
+			font-size: 13px;
+		}
+
+		.components-select-control {
+			flex: 1 1 auto;
+			max-width: 170px;
+		}
+
+		.bPlDeviceControl {
+			flex: 0 0 auto;
+		}
+	}
+
+	// Media fields: the URL input and the upload button join into one control, with no gap.
+	// Both get the same fixed height and are top-aligned, so they match whatever height or margin
+	// the input's wrappers end up with (core's input height differs between WordPress versions).
+	.components-panel__row.bPlInlineMediaUpload {
+		$fieldHeight: 36px;
+
+		gap: 0;
+		align-items: flex-start;
+
+		.components-base-control {
+			flex: 1 1 auto;
+			width: auto !important; // bpl-tools sets calc(100% - 36px) !important
+			margin-bottom: 0;
+		}
+
+		.components-base-control__field {
+			margin-bottom: 0;
+		}
+
+		.components-text-control__input {
+			display: block;
+			box-sizing: border-box;
+			height: $fieldHeight;
+			min-height: $fieldHeight;
+			border-top-right-radius: 0;
+			border-bottom-right-radius: 0;
+		}
+
+		// Centre the icon: bpl-tools forces padding:3px !important and core gives the dashicon side margins.
+		.components-button.button-primary {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex: 0 0 36px;
+			box-sizing: border-box;
+			height: $fieldHeight;
+			min-height: $fieldHeight;
+			padding: 0 !important;
+			border-radius: 0 2px 2px 0;
+
+			.dashicon,
+			svg {
+				margin: 0;
+			}
+		}
+	}
+
+	// Field labels (media fields, unit/range controls)
+	.bPlPanelBody label:not(.components-toggle-control__label) {
+		color: $ink;
+		font-size: 13px !important;
+		font-weight: 500 !important;
+	}
+
+	.components-range-control {
+		margin-top: 12px;
+	}
+
+	.components-unit-control-wrapper + .components-unit-control-wrapper,
+	.mt20 {
+		margin-top: 14px;
+	}
+
+	.components-notice,
+	.bPlNotice {
+		margin-top: 10px;
+		border-radius: 8px;
+		font-size: 12px;
+	}
+}
+
+// Editor preview wrapper around the imperatively created <model-viewer>
+.wp-block-tdvb-td-viewer .tdvbViewerSlot {
+	display: contents;
 }

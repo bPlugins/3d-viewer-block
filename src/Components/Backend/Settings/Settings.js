@@ -1,56 +1,114 @@
 import { __ } from '@wordpress/i18n';
+import { useSelect } from '@wordpress/data';
 import { InspectorControls, BlockControls, AlignmentToolbar } from '@wordpress/block-editor';
-import { PanelBody, PanelRow, ToggleControl, SelectControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
+import { PanelBody, PanelRow, ToggleControl, SelectControl, RangeControl, TabPanel, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
 import Label from '../../../../../bpl-tools/Components/Label/Label';
 import HelpPanel from '../../../../../bpl-tools/Components/HelpPanel/HelpPanel';
 import { InlineDetailMediaUpload, MediaEditControl } from '../../../../../bpl-tools/Components/MediaControl/MediaControl';
 import Notice from '../../../../../bpl-tools/Components/Notice';
+import { ColorControl } from '../../../../../bpl-tools/Components/ColorControl/ColorControl';
+import Device from '../../../../../bpl-tools/Components/Device/Device';
 import { pxUnit, perUnit, emUnit } from '../../../../../bpl-tools/utils/options';
 
-import { loadingTypes } from '../../../utils/options';
+import { loadingTypes, modelMimeTypes, controlsPositions } from '../../../utils/options';
+import { panelIcons } from '../../../utils/icons';
+
+const PanelTitle = ({ icon, children }) => <span className='tdvbPanelTitle'>{panelIcons[icon]}{children}</span>;
+
+const units = [pxUnit(), perUnit(), emUnit()];
+
+// Per-device attribute names. Desktop keeps the original width/height attributes.
+const sizeAttr = (device, dimension) => 'desktop' === device ? dimension : dimension + device.charAt(0).toUpperCase() + device.slice(1);
 
 const Settings = ({ attributes, setAttributes }) => {
-	const { alignment, model, width, height, isTouchMove, isZoom, loadingType } = attributes;
+	const { alignment, model, poster, isTouchMove, isZoom, loadingType, autoRotate, exposure, shadowIntensity, bgColor, fullscreenBtn, zoomBtns, screenshotBtn, downloadBtn, controlsPosition, progressBar, progressBarColor, loadingPercentage } = attributes;
 
-	const onModelSelect = ({ id, url, title }) => setAttributes({ model: { ...model, id, url, title } });
+	// The Widgets screen and the Customizer have no core/editor store, so there is no device switcher there.
+	const { device, canSwitchDevice } = useSelect(select => {
+		const getDeviceType = select('core/editor')?.getDeviceType;
+		return { device: getDeviceType?.()?.toLowerCase() || 'desktop', canSwitchDevice: !!getDeviceType };
+	}, []);
+	const widthAttr = sizeAttr(device, 'width');
+	const heightAttr = sizeAttr(device, 'height');
+
+	// The viewer reads model.url only when sourceType is 'upload'; blocks saved by 1.0.x may still carry 'link'.
+	const onModelSelect = ({ id, url, title }) => setAttributes({ model: { ...model, id, url, title }, sourceType: 'upload' });
 
 	return <>
 		<InspectorControls>
 			<HelpPanel slug='3d-viewer-block' docsLink='https://bblockswp.com/docs/3d-viewer-block' />
 
+			<TabPanel className='tdvbTabPanel' activeClass='active' tabs={[
+				{ name: 'settings', title: __('Settings', '3d-viewer') },
+				{ name: 'style', title: __('Style', '3d-viewer') }
+			]}>
+				{tab => 'settings' === tab.name ? <>
+					<PanelBody className='bPlPanelBody' title={<PanelTitle icon='model'>{__('3D Model', '3d-viewer')}</PanelTitle>}>
+						<Label className=''>{__('Model Source (.glb or .gltf)', '3d-viewer')}</Label>
+						<InlineDetailMediaUpload className='tdvbMediaUpload' types={modelMimeTypes} value={model} onChange={val => setAttributes({ model: val, sourceType: 'upload' })} placeholder={__('Enter Model URL', '3d-viewer')} />
+						<Notice className='mt10' status='warning' isDismissible={false}>{__('File upload issue? Please refresh this page once, if you just install the plugin from Gutenberg editor.', '3d-viewer')}</Notice>
 
-			<PanelBody className='bPlPanelBody' title={__('3D Model Settings', '3d-viewer')}>
-				<Label className=''>{__('Model Source (.glb or .gltf)', '3d-viewer')}</Label>
-				<InlineDetailMediaUpload types={['model/gltf-binary']} value={model} onChange={val => setAttributes({ model: val })} placeholder={__('Enter Model URL', '3d-viewer')} />
+						<InlineDetailMediaUpload className='tdvbMediaUpload mt20' label={__('Poster Image', '3d-viewer')} types={['image']} value={poster} onChange={val => setAttributes({ poster: { id: val.id, url: val.url } })} placeholder={__('Enter Image URL', '3d-viewer')} />
+						<Notice>{__('Shown while the model loads.', '3d-viewer')}</Notice>
 
-				<Notice className='mt10' status='warning' isDismissible={false}>{__('File upload issue? Please refresh this page once, if you just install the plugin from Gutenberg editor.')}</Notice>
+						<PanelRow className='mt20'>
+							<Label className=''>{__('Loading Type:', '3d-viewer')}</Label>
+							<SelectControl value={loadingType} onChange={val => setAttributes({ loadingType: val })} options={loadingTypes} />
+						</PanelRow>
+					</PanelBody>
 
-				<UnitControl className='mt20' label={__('Width:', '3d-viewer')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit(), perUnit(), emUnit()]} />
-				<Notice>{__('Keep width 0, to auto width.', '3d-viewer')}</Notice>
+					<PanelBody className='bPlPanelBody' title={<PanelTitle icon='interaction'>{__('Interaction', '3d-viewer')}</PanelTitle>} initialOpen={false}>
+						<ToggleControl label={__('Auto-rotate', '3d-viewer')} checked={autoRotate} onChange={val => setAttributes({ autoRotate: val })} />
+						<ToggleControl label={__('Controls via mouse/touch', '3d-viewer')} checked={isTouchMove} onChange={val => setAttributes({ isTouchMove: val })} />
+						{isTouchMove && <ToggleControl label={__('Zoom', '3d-viewer')} checked={isZoom} onChange={val => setAttributes({ isZoom: val })} />}
+					</PanelBody>
 
-				<UnitControl className='mt20' label={__('Height:', '3d-viewer')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit(), perUnit(), emUnit()]} />
-				<Notice>{__('Keep height 0, to 350px height.', '3d-viewer')}</Notice>
+					<PanelBody className='bPlPanelBody' title={<PanelTitle icon='controls'>{__('Controls', '3d-viewer')}</PanelTitle>} initialOpen={false}>
+						<ToggleControl label={__('Fullscreen', '3d-viewer')} checked={fullscreenBtn} onChange={val => setAttributes({ fullscreenBtn: val })} />
+						<ToggleControl label={__('Zoom in / out', '3d-viewer')} checked={zoomBtns} onChange={val => setAttributes({ zoomBtns: val })} />
+						<ToggleControl label={__('Screenshot', '3d-viewer')} checked={screenshotBtn} onChange={val => setAttributes({ screenshotBtn: val })} />
+						<ToggleControl label={__('Download 3D file', '3d-viewer')} checked={downloadBtn} onChange={val => setAttributes({ downloadBtn: val })} />
+						{(fullscreenBtn || zoomBtns || screenshotBtn || downloadBtn) && <PanelRow className='mt20'>
+							<Label className=''>{__('Position:', '3d-viewer')}</Label>
+							<SelectControl value={controlsPosition} onChange={val => setAttributes({ controlsPosition: val })} options={controlsPositions} />
+						</PanelRow>}
+					</PanelBody>
 
-				<ToggleControl className='mt20' label={__('Controls via mouse/touch', '3d-viewer')} checked={isTouchMove} onChange={val => setAttributes({ isTouchMove: val })} />
+					<PanelBody className='bPlPanelBody' title={<PanelTitle icon='loading'>{__('Loading', '3d-viewer')}</PanelTitle>} initialOpen={false}>
+						<ToggleControl label={__('Show progress bar', '3d-viewer')} checked={progressBar} onChange={val => setAttributes({ progressBar: val })} />
+						<ToggleControl label={__('Show loading percentage', '3d-viewer')} checked={loadingPercentage} onChange={val => setAttributes({ loadingPercentage: val })} />
+						{loadingPercentage && <Notice>{__('Replaces the progress bar with a percentage overlay.', '3d-viewer')}</Notice>}
+					</PanelBody>
+				</> : <>
+					<PanelBody className='bPlPanelBody' title={<PanelTitle icon='size'>{__('Size', '3d-viewer')}</PanelTitle>}>
+						{canSwitchDevice && <PanelRow>
+							<Label className=''>{__('Device', '3d-viewer')}</Label>
+							<Device />
+						</PanelRow>}
 
-				{isTouchMove && <>
-					<ToggleControl className='mt20' label={__('Zoom', '3d-viewer')} checked={isZoom} onChange={val => setAttributes({ isZoom: val })} />
-					<small>{__(`Enable 'Controls via mouse/touch' to work Zoom!`, '3d-viewer')}</small>
+						<UnitControl className='mt20' label={__('Width:', '3d-viewer')} labelPosition='left' value={attributes[widthAttr]} onChange={val => setAttributes({ [widthAttr]: val })} units={units} />
+						<UnitControl className='mt20' label={__('Height:', '3d-viewer')} labelPosition='left' value={attributes[heightAttr]} onChange={val => setAttributes({ [heightAttr]: val })} units={units} />
+						<Notice className='mt10'>{'desktop' === device ?
+							__('Width 0 means full width. Height 0 means 350px.', '3d-viewer') :
+							__('Leave empty or 0 to inherit the larger device size.', '3d-viewer')}
+						</Notice>
+					</PanelBody>
+
+					<PanelBody className='bPlPanelBody' title={<PanelTitle icon='appearance'>{__('Appearance', '3d-viewer')}</PanelTitle>} initialOpen={false}>
+						<ColorControl label={__('Background Color:', '3d-viewer')} value={bgColor} defaultColor='' onChange={val => setAttributes({ bgColor: val })} />
+						<RangeControl className='mt20' label={__('Exposure', '3d-viewer')} value={exposure} onChange={val => setAttributes({ exposure: val })} min={0.1} max={5} step={0.1} />
+						<RangeControl label={__('Shadow Intensity', '3d-viewer')} value={shadowIntensity} onChange={val => setAttributes({ shadowIntensity: val })} min={0} max={3} step={0.1} />
+						{progressBar && !loadingPercentage && <ColorControl label={__('Progress Bar Color:', '3d-viewer')} value={progressBarColor} defaultColor='' onChange={val => setAttributes({ progressBarColor: val })} />}
+					</PanelBody>
 				</>}
-
-				<PanelRow className='mt20'>
-					<Label className=''>{__('Loading Type:', '3d-viewer')}</Label>
-					<SelectControl value={loadingType} onChange={val => setAttributes({ loadingType: val })} options={loadingTypes} />
-				</PanelRow>
-			</PanelBody>
+			</TabPanel>
 		</InspectorControls>
 
-
 		<BlockControls>
-			<MediaEditControl label={__('Edit 3D Model:', '3d-viewer')} icon='edit' types={['model/gltf-binary']} value={model} onChange={onModelSelect} />
+			<MediaEditControl label={__('Edit 3D Model:', '3d-viewer')} icon='edit' types={modelMimeTypes} value={model} onChange={onModelSelect} />
 
-			<AlignmentToolbar value={alignment} onChange={val => setAttributes({ alignment: val })} describedBy={__('3D Model Alignment')} alignmentControls={[
+			<AlignmentToolbar value={alignment} onChange={val => setAttributes({ alignment: val })} describedBy={__('3D Model Alignment', '3d-viewer')} alignmentControls={[
 				{ title: __('3D Model in left', '3d-viewer'), align: 'left', icon: 'align-left' },
 				{ title: __('3D Model in center', '3d-viewer'), align: 'center', icon: 'align-center' },
 				{ title: __('3D Model in right', '3d-viewer'), align: 'right', icon: 'align-right' }

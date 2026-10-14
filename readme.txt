@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, 3d, 3d model, 3d viewer, Gutenberg block
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -123,6 +123,22 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.2.0 - 17 Oct 2026 =
+* Update: model-viewer library updated to 4.2.2, the same build used by the 3D Viewer plugin.
+* Fix: No conflict when the 3D Viewer or 3D Viewer Premium plugin is active alongside this block. One copy of the viewer library loads and the block is registered once.
+* Fix: Front-end stylesheet is now built and loaded with the block.
+* Fix: A width of 0 now renders the viewer at full width instead of collapsing it to zero width.
+* Improvement: New empty state in the editor with a link field and upload button, so a model can be added without opening the sidebar.
+* New: Poster image shown while the model loads.
+* New: Auto-rotate toggle, exposure and shadow intensity controls.
+* New: Background color, and separate width/height for tablet and mobile.
+* New: Optional fullscreen, zoom in/out, screenshot and download buttons on the viewer, with a choice of corner.
+* New: Progress bar toggle and color, optional loading percentage, and a message when a model fails to load.
+* Improvement: Sidebar settings reorganized into Settings and Style tabs.
+* Fix: Linked models now have a screen reader name, taken from the file name (for example "oak chair" for oak-chair.glb).
+* Accessibility: Viewer buttons are labelled as a group and show a visible keyboard focus ring, the fullscreen button reports its state, loading progress and load failures are announced, and auto-rotate respects the system "reduce motion" setting.
+
 
 = 1.1.0 - 03 May 2026 =
 * Refactor: Migrate to modern WordPress 6.5 Script Modules API.

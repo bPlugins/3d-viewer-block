@@ -1,12 +1,190 @@
+// Loaded on the front end and in the editor canvas.
+// Sizes come from CSS custom properties set on .tdvb3DViewerBlock by render.php / Edit.js.
+
 .wp-block-tdvb-td-viewer {
 	* {
 		box-sizing: border-box;
 	}
 
 	.tdvb3DViewerBlock {
+		--tdvb-w: 100%;
+		--tdvb-h: 350px;
+
+		position: relative;
+		display: inline-block;
+		vertical-align: top;
+		width: var(--tdvb-w);
+		max-width: 100%;
+		text-align: left;
+
 		model-viewer {
-			display: inline-block;
+			display: block;
+			width: 100%;
+			height: var(--tdvb-h);
+			background-color: var(--tdvb-bg, transparent);
 			--poster-color: transparent;
+			--progress-bar-color: var(--tdvb-progress, rgba(0, 0, 0, 0.4));
+		}
+
+		@media (max-width: 1024px) {
+			width: var(--tdvb-w-tablet, var(--tdvb-w));
+
+			model-viewer {
+				height: var(--tdvb-h-tablet, var(--tdvb-h));
+			}
+		}
+
+		@media (max-width: 640px) {
+			width: var(--tdvb-w-mobile, var(--tdvb-w-tablet, var(--tdvb-w)));
+
+			model-viewer {
+				height: var(--tdvb-h-mobile, var(--tdvb-h-tablet, var(--tdvb-h)));
+			}
+		}
+
+		// Progress bar off
+		&.tdvbNoProgress model-viewer::part(default-progress-bar) {
+			display: none;
+		}
+
+		// Loading percentage overlay (replaces the default progress bar via slot="progress-bar")
+		.tdvbProgress {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: rgba(255, 255, 255, 0.6);
+			pointer-events: none;
+
+			&[hidden] {
+				display: none;
+			}
+
+			&__pct {
+				min-width: 64px;
+				padding: 6px 12px;
+				border-radius: 999px;
+				background: rgba(30, 27, 57, 0.85);
+				color: #fff;
+				font: 600 13px/1 system-ui, sans-serif;
+				text-align: center;
+				letter-spacing: 0.02em;
+			}
+		}
+
+		// Load failure
+		.tdvbLoadError {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin: 0;
+			padding: 16px;
+			background: rgba(255, 255, 255, 0.85);
+			color: #b42318;
+			font-size: 14px;
+			text-align: center;
+
+			&[hidden] {
+				display: none;
+			}
+		}
+
+		// Control buttons
+		.tdvbControls {
+			position: absolute;
+			display: flex;
+			gap: 6px;
+			z-index: 2;
+
+			&--bottom-right {
+				right: 10px;
+				bottom: 10px;
+			}
+
+			&--bottom-left {
+				left: 10px;
+				bottom: 10px;
+			}
+
+			&--top-right {
+				right: 10px;
+				top: 10px;
+			}
+
+			&--top-left {
+				left: 10px;
+				top: 10px;
+			}
+
+			&__btn {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 34px;
+				height: 34px;
+				padding: 0;
+				margin: 0;
+				border: 0;
+				border-radius: 8px;
+				background: rgba(30, 27, 57, 0.7);
+				color: #fff;
+				cursor: pointer;
+				transition: background 0.15s ease;
+
+				svg {
+					width: 18px;
+					height: 18px;
+					display: block;
+				}
+
+				&:hover,
+				&:focus-visible {
+					background: rgba(30, 27, 57, 0.9);
+				}
+
+				// Two-tone ring stays visible on light and dark models alike.
+				&:focus-visible {
+					outline: 2px solid #fff;
+					outline-offset: 0;
+					box-shadow: 0 0 0 4px #1e1b39;
+				}
+
+				// Set by bindViewer until the model has loaded.
+				&[aria-disabled='true'] {
+					opacity: 0.5;
+					cursor: default;
+				}
+
+				.tdvbIconActive {
+					display: none;
+				}
+			}
+		}
+
+		// Fullscreen
+		&.is-fullscreen,
+		&:fullscreen {
+			width: 100vw;
+			max-width: none;
+			background: #fff;
+
+			model-viewer {
+				width: 100%;
+				height: 100vh;
+			}
+
+			.tdvbControls__btn[data-tdvb-action='fullscreen'] {
+				.tdvbIcon {
+					display: none;
+				}
+
+				.tdvbIconActive {
+					display: block;
+				}
+			}
 		}
 	}
 }

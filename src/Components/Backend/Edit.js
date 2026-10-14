@@ -6,76 +6,76 @@ import { tabController } from '../../../../bpl-tools/utils/functions';
 import useIframeAssetSync from '../../../../bpl-tools/hooks/useIframeAssetSync';
 
 import Settings from './Settings/Settings';
-import Style from '../Common/Style';
+import Placeholder from './Placeholder';
 import TDViewer from '../Common/TDViewer';
+import { modelViewerAttributes, bindViewer } from '../../utils/viewer';
 
 const Edit = props => {
 	const { attributes, setAttributes, isSelected } = props;
-	const { sourceType, model, modelLink, isTouchMove, isZoom, loadingType } = attributes;
+	const { sourceType, model, modelLink, poster, isTouchMove, isZoom, loadingType, autoRotate, exposure, shadowIntensity, loadingPercentage, alignment } = attributes;
 
-	useIframeAssetSync(['tdvb-td-viewer-editor-style-css']);
+	useIframeAssetSync(['tdvb-td-viewer-editor-style-css', 'tdvb-td-viewer-style-css']);
 
 	useEffect(() => tabController(), [isSelected]);
 
-	const tdvb3DViewerBlock = useRef(null);
-
-	const toggleAttr = (selector, condition, attribute, value) => {
-		condition && selector?.setAttribute(attribute, value);
-		!condition && selector?.removeAttribute(attribute, value);
-	}
+	const slot = useRef(null);
 
 	const url = 'upload' === sourceType ? model?.url : modelLink;
 
-	const blockProps = useBlockProps(url ? {} : { style: { height: '350px' } });
+	const blockProps = useBlockProps({ style: { textAlign: alignment || 'center' } });
 
+	// Recreate the element whenever a viewer attribute changes: the web component does not
+	// reliably re-read attributes React updates in place.
 	useEffect(() => {
-		if (!tdvb3DViewerBlock.current) return;
+		const container = slot.current;
+		if (!container) return;
 
-		tdvb3DViewerBlock.current.innerHTML = '';
+		container.innerHTML = '';
 
-		const reInitModel = document.createElement('model-viewer');
-		toggleAttr(reInitModel, true, 'class', 'tdvbModel');
-		toggleAttr(reInitModel, true, 'src', 'upload' === sourceType ? model?.url : modelLink);
-		toggleAttr(reInitModel, true, 'alt', 'upload' === sourceType ? model?.title : '');
-		toggleAttr(reInitModel, isTouchMove, 'camera-controls', '');
-		toggleAttr(reInitModel, !isZoom, 'disable-zoom', '');
-		toggleAttr(reInitModel, true, 'loading', loadingType);
-		toggleAttr(reInitModel, true, 'auto-rotate', '');
+		const viewer = document.createElement('model-viewer');
+		Object.entries(modelViewerAttributes(attributes, __('3D model', '3d-viewer'))).forEach(([name, value]) => {
+			if (value !== null && value !== undefined) viewer.setAttribute(name, value);
+		});
 
-		const handleMouseEnter = () => {
-			if (isTouchMove) {
-				toggleAttr(reInitModel, true, 'camera-controls', '');
-			}
-		};
+		// Same markup as render.php.
+		if (loadingPercentage) {
+			const progress = document.createElement('div');
+			progress.className = 'tdvbProgress';
+			progress.slot = 'progress-bar';
+			progress.setAttribute('role', 'progressbar');
+			progress.setAttribute('aria-label', __('Loading 3D model', '3d-viewer'));
+			progress.setAttribute('aria-valuemin', '0');
+			progress.setAttribute('aria-valuemax', '100');
+			progress.setAttribute('aria-valuenow', '0');
+			progress.innerHTML = '<span class="tdvbProgress__pct" aria-hidden="true">0%</span>';
+			viewer.appendChild(progress);
+		}
 
-		const handleMouseLeave = () => {
-			if (isTouchMove) {
-				toggleAttr(reInitModel, false, 'camera-controls', '');
-			}
-		};
+		// Editor only: camera controls follow the pointer so the canvas can still scroll.
+		const enter = () => isTouchMove && viewer.setAttribute('camera-controls', '');
+		const leave = () => isTouchMove && viewer.removeAttribute('camera-controls');
+		viewer.addEventListener('mouseenter', enter);
+		viewer.addEventListener('mouseleave', leave);
 
-		reInitModel.addEventListener('mouseenter', handleMouseEnter);
-		reInitModel.addEventListener('mouseleave', handleMouseLeave);
-
-		tdvb3DViewerBlock.current.appendChild(reInitModel);
+		container.appendChild(viewer);
+		const unbind = bindViewer(container.closest('.tdvb3DViewerBlock'));
 
 		return () => {
-			reInitModel.removeEventListener('mouseenter', handleMouseEnter);
-			reInitModel.removeEventListener('mouseleave', handleMouseLeave);
+			unbind();
+			viewer.removeEventListener('mouseenter', enter);
+			viewer.removeEventListener('mouseleave', leave);
 		};
-	}, [sourceType, model, modelLink, isTouchMove, isZoom, loadingType]);
+	}, [url, sourceType, model, modelLink, poster, isTouchMove, isZoom, loadingType, autoRotate, exposure, shadowIntensity, loadingPercentage]);
 
 	return <>
 		<Settings attributes={attributes} setAttributes={setAttributes} />
 
 		<div {...blockProps}>
-			<Style attributes={attributes} id={blockProps.id} />
-
 			{url ?
-				<TDViewer attributes={attributes} ref={tdvb3DViewerBlock} /> :
-				<p className='noModel'>{__('Please, upload Model or enter Model Link first!', '3d-viewer')}</p>
+				<TDViewer attributes={attributes} ref={slot} /> :
+				<Placeholder onSelect={val => setAttributes({ model: { ...model, ...val }, sourceType: 'upload' })} />
 			}
-		</div >
+		</div>
 	</>;
 };
 export default Edit;
