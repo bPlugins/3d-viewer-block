@@ -164,7 +164,20 @@
 			}
 		}
 
-		// Fullscreen
+		// Fullscreen. `.is-fullscreen-fallback` is the fixed overlay used where the Fullscreen API is
+		// missing (iPhone Safari); the native state shares the same inner layout.
+		&.is-fullscreen-fallback {
+			position: fixed;
+			inset: 0;
+			z-index: 999999;
+			height: 100vh;
+			height: 100dvh;
+
+			model-viewer {
+				height: 100%;
+			}
+		}
+
 		&.is-fullscreen,
 		&:fullscreen {
 			width: 100vw;
@@ -187,4 +200,9 @@
 			}
 		}
 	}
+}
+
+// Set by the fullscreen fallback so the page behind the overlay does not scroll.
+body.tdvb-fullscreen-open {
+	overflow: hidden;
 }

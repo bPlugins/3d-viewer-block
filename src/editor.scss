@@ -299,6 +299,25 @@ $primaryColor: #146EF5;
 		color: $primaryColor;
 	}
 
+	// Color field with its Clear link
+	.tdvbColorField {
+		margin-top: 12px;
+
+		&__clear.components-button {
+			height: auto;
+			margin: 2px 0 0 auto;
+			padding: 0;
+			display: flex;
+			font-size: 12px;
+			color: #6b7280;
+			text-decoration: none;
+
+			&:hover {
+				color: #b42318;
+			}
+		}
+	}
+
 	// Label + control rows (Loading Type, Position, Device)
 	.components-panel__row {
 		justify-content: space-between;

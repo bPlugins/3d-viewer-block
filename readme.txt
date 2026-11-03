@@ -13,11 +13,11 @@ Embed 3D models. Display interactive 3D models within a few clicks using the Gut
 
 == Description ==
 
-Simple Yet Powerful 3D Viewer. Make your website look more interactive and visually appealing with 3D Viewer. This is a block plugin that will add a new block in the block (3D Viewer ) editor of WordPress. You can embed .glt, .gltF model file in post, page, and widget areas. It comes with everything you need to make the most out of 3D. advertise your products interestingly.
+Simple Yet Powerful 3D Viewer. Make your website look more interactive and visually appealing with 3D Viewer. This is a block plugin that will add a new block in the block (3D Viewer ) editor of WordPress. You can embed .glb and .gltf model files in posts, pages, and widget areas. It comes with everything you need to make the most out of 3D. advertise your products interestingly.
 
 3D Viewer Block is a powerful and easy-to-use block plugin that allows you to display interactive 3D models in your WordPress posts and pages. With this plugin, you can embed 3D models in your content using the new Gutenberg editor, giving your users an engaging and immersive viewing experience.
 
-With 3D Viewer Block, you can upload 3D models in various file formats, including OBJ, STL, and GLB, and customize their appearance with a range of settings, such as lighting, background color, and camera controls. You can also choose from different viewing modes, including orbit, pan, and zoom, to give your users the best possible 3D viewing experience.
+With 3D Viewer Block, you can upload 3D models in GLB or GLTF format and customize their appearance with a range of settings, such as exposure, shadow, background color, and camera controls. Visitors can orbit and zoom the model, and optional buttons add fullscreen, zoom, screenshot and download.
 
 The plugin includes an intuitive block interface that simplifies the process of adding 3D models to your content. Simply select the 3D Viewer Block from the Gutenberg block library, upload your model, customize the settings to your liking, and you're done!
 
@@ -44,7 +44,7 @@ Overall, 3D Viewer Block is a versatile and powerful block plugin that can help 
 
 = How to use =
 - First, install the 3D Viewer Block plugin
-- Add the 3D Viewer block from the block category called "Widgets" in the Gutenberg editor.
+- Add the 3D Viewer block from the "Media" block category in the Gutenberg editor.
 - You can change block settings from the right-side settings sidebar.
 - Enjoy!
 
@@ -124,11 +124,21 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
-= 1.2.0 - 17 Oct 2026 =
+= 1.2.0 - 04 Nov 2026 =
 * Update: model-viewer library updated to 4.2.2, the same build used by the 3D Viewer plugin.
 * Fix: No conflict when the 3D Viewer or 3D Viewer Premium plugin is active alongside this block. One copy of the viewer library loads and the block is registered once.
 * Fix: Front-end stylesheet is now built and loaded with the block.
 * Fix: A width of 0 now renders the viewer at full width instead of collapsing it to zero width.
+* Fix: Zoom in/out buttons work when mouse/touch controls or scroll zoom are turned off.
+* Security: Block attribute values are validated before they reach the front-end markup, and a block with malformed attributes renders with defaults instead of raising a PHP error.
+* Fix: Background and progress bar colors can be cleared again with a Clear link.
+* Fix: Switching device in the Size panel no longer carries the previous device's unit into a new value.
+* Fix: A block without a model renders nothing on the live page instead of an empty box.
+* Fix: The download button is disabled after a model fails to load.
+* Fix: Fullscreen works on iPhone Safari through a full-window overlay, since iOS has no Fullscreen API for page elements.
+* Fix: The editor preview now shows the model on WordPress 6.5, which does not print script modules in the admin.
+* Fix: Text domain is now `3d-viewer-block`, matching the plugin slug, so wordpress.org translations load.
+* Docs: Readme no longer claims OBJ/STL support and names the correct "Media" block category.
 * Improvement: New empty state in the editor with a link field and upload button, so a model can be added without opening the sidebar.
 * New: Poster image shown while the model loads.
 * New: Auto-rotate toggle, exposure and shadow intensity controls.

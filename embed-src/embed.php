@@ -42,6 +42,11 @@ if ( !function_exists( 'tdvb_register_embedded_block' ) ) {
 
 		$registered = register_block_type( trailingslashit( $dir ) . 'build' );
 
+		// The block's strings use its own text domain; load them from the embedded languages folder.
+		$languages = trailingslashit( $dir ) . 'languages/';
+		load_textdomain( '3d-viewer-block', $languages . '3d-viewer-block-' . determine_locale() . '.mo' );
+		wp_set_script_translations( 'tdvb-td-viewer-editor-script', '3d-viewer-block', untrailingslashit( $languages ) );
+
 		if ( $viewer_url ) {
 			// wp_register_script_module() keeps the first registration of an id, so when the host
 			// already registered the library this call is a no-op.

@@ -15,7 +15,7 @@ const TDViewer = ({ attributes }, ref) => {
 
 		<Controls attributes={attributes} />
 
-		<p className='tdvbLoadError' role='alert' hidden>{__('The 3D model could not be loaded.', '3d-viewer')}</p>
+		<p className='tdvbLoadError' role='alert' hidden>{__('The 3D model could not be loaded.', '3d-viewer-block')}</p>
 	</div>;
 };
 export default forwardRef(TDViewer);

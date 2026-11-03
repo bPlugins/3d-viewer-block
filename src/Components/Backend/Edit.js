@@ -33,7 +33,7 @@ const Edit = props => {
 		container.innerHTML = '';
 
 		const viewer = document.createElement('model-viewer');
-		Object.entries(modelViewerAttributes(attributes, __('3D model', '3d-viewer'))).forEach(([name, value]) => {
+		Object.entries(modelViewerAttributes(attributes, __('3D model', '3d-viewer-block'))).forEach(([name, value]) => {
 			if (value !== null && value !== undefined) viewer.setAttribute(name, value);
 		});
 
@@ -43,7 +43,7 @@ const Edit = props => {
 			progress.className = 'tdvbProgress';
 			progress.slot = 'progress-bar';
 			progress.setAttribute('role', 'progressbar');
-			progress.setAttribute('aria-label', __('Loading 3D model', '3d-viewer'));
+			progress.setAttribute('aria-label', __('Loading 3D model', '3d-viewer-block'));
 			progress.setAttribute('aria-valuemin', '0');
 			progress.setAttribute('aria-valuemax', '100');
 			progress.setAttribute('aria-valuenow', '0');

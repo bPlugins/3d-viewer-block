@@ -116,12 +116,35 @@ const downloadModel = url => {
 		});
 };
 
+/**
+ * Step the camera distance. model-viewer's own zoom() only works while camera-controls is on and
+ * zoom is not disabled, so the buttons move the orbit radius instead; the viewer clamps it to its
+ * min/max camera orbit, the same limits the scroll wheel has.
+ */
+const zoomBy = (viewer, factor) => {
+	const { theta, phi, radius } = viewer.getCameraOrbit();
+	viewer.cameraOrbit = `${theta}rad ${phi}rad ${radius * factor}m`;
+};
+
 // Viewer methods are only safe after the model has loaded; before that the buttons do nothing
 // and bindViewer marks them aria-disabled.
 const loadedOnly = ['zoomIn', 'zoomOut', 'screenshot'];
+/**
+ * Apply fullscreen state to the block: class for the stylesheet, aria-pressed on the button, and a
+ * body class so the page behind a CSS-fallback fullscreen cannot scroll.
+ */
+const applyFullscreenState = (block, on, fallback = false) => {
+	const doc = block.ownerDocument;
+	block.classList.toggle('is-fullscreen', on);
+	block.classList.toggle('is-fullscreen-fallback', on && fallback);
+	doc.body.classList.toggle('tdvb-fullscreen-open', on && fallback);
+	const button = block.querySelector('[data-tdvb-action="fullscreen"]');
+	if (button) button.setAttribute('aria-pressed', String(on));
+};
+
 const actions = {
-	zoomIn: viewer => viewer.loaded && viewer.zoom(2),
-	zoomOut: viewer => viewer.loaded && viewer.zoom(-2),
+	zoomIn: viewer => viewer.loaded && zoomBy(viewer, 0.8),
+	zoomOut: viewer => viewer.loaded && zoomBy(viewer, 1.25),
 	screenshot: viewer => viewer.loaded && triggerDownload(viewer.toDataURL('image/png'), 'model.png'),
 	download: viewer => downloadModel(viewer.getAttribute('src') || ''),
 	fullscreen: (viewer, block) => {
@@ -133,6 +156,9 @@ const actions = {
 			// Rejected when the document may not go fullscreen (the editor canvas iframe); nothing to do then.
 			const request = block.requestFullscreen();
 			if (request && request.catch) request.catch(() => {});
+		} else {
+			// iPhone Safari has no Fullscreen API for elements: fall back to a fixed-position overlay.
+			applyFullscreenState(block, !block.classList.contains('is-fullscreen'), true);
 		}
 	}
 };
@@ -149,7 +175,7 @@ export const bindViewer = block => {
 	const progress = block.querySelector('.tdvbProgress');
 	const percentage = block.querySelector('.tdvbProgress__pct');
 	const error = block.querySelector('.tdvbLoadError');
-	const fullscreenButton = block.querySelector('[data-tdvb-action="fullscreen"]');
+	const downloadButton = block.querySelector('[data-tdvb-action="download"]');
 	const loadedOnlyButtons = block.querySelectorAll(loadedOnly.map(key => `[data-tdvb-action="${key}"]`).join(','));
 	// The editor re-binds after recreating the element; a failure from the previous model must not linger.
 	if (error) error.hidden = true;
@@ -170,17 +196,22 @@ export const bindViewer = block => {
 	const onLoad = () => {
 		if (progress) progress.hidden = true;
 		if (error) error.hidden = true;
+		if (downloadButton) downloadButton.removeAttribute('aria-disabled');
 		setReady(true);
 	};
 	const onError = event => {
 		if (event.detail?.type !== 'loadfailure') return;
 		if (progress) progress.hidden = true;
 		if (error) error.hidden = false;
+		// The file could not be fetched; offering it for download would only open a "not found" page.
+		if (downloadButton) downloadButton.setAttribute('aria-disabled', 'true');
 	};
-	const onFullscreenChange = () => {
-		const isFullscreen = doc.fullscreenElement === block;
-		block.classList.toggle('is-fullscreen', isFullscreen);
-		if (fullscreenButton) fullscreenButton.setAttribute('aria-pressed', String(isFullscreen));
+	const onFullscreenChange = () => applyFullscreenState(block, doc.fullscreenElement === block);
+	// Escape leaves the CSS-fallback fullscreen; the native one handles Escape itself.
+	const onKeydown = event => {
+		if (event.key === 'Escape' && block.classList.contains('is-fullscreen-fallback')) {
+			applyFullscreenState(block, false, true);
+		}
 	};
 	const onClick = event => {
 		const button = event.target.closest('[data-tdvb-action]');
@@ -196,8 +227,11 @@ export const bindViewer = block => {
 	viewer.addEventListener('error', onError);
 	block.addEventListener('click', onClick);
 	doc.addEventListener('fullscreenchange', onFullscreenChange);
+	doc.addEventListener('keydown', onKeydown);
 
 	return () => {
+		if (block.classList.contains('is-fullscreen-fallback')) applyFullscreenState(block, false, true);
+		doc.removeEventListener('keydown', onKeydown);
 		viewer.removeEventListener('progress', onProgress);
 		viewer.removeEventListener('load', onLoad);
 		viewer.removeEventListener('error', onError);

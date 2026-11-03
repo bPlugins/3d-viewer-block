@@ -7,7 +7,8 @@
  * Author URI: https://bplugins.com
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
- * Text Domain: 3d-viewer
+ * Text Domain: 3d-viewer-block
+ * Domain Path: /languages
  * Requires at least: 6.5
  * Tested up to: 7.1
  * Requires PHP: 7.4
@@ -45,7 +46,7 @@ if ( !class_exists( 'TDVB3DPlugin' ) ) {
 		function __construct() {
 			add_action( 'init', [ $this, 'onInit' ] );
 			add_action( 'enqueue_block_assets', [ $this, 'enqueueBlockAssets' ] );
-			add_action( 'enqueue_block_editor_assets', [ $this, 'enqueueBlockEditorAssets' ] );
+			add_filter( 'script_loader_tag', [ $this, 'moduleScriptTag' ], 10, 2 );
 		}
 
 		function onInit() {
@@ -54,6 +55,10 @@ if ( !class_exists( 'TDVB3DPlugin' ) ) {
 				return;
 			}
 			register_block_type( TDVB_DIR_PATH . 'build' );
+
+			// Translations shipped in the plugin (Freemius builds); wordpress.org installs are covered by WP itself.
+			load_plugin_textdomain( '3d-viewer-block', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+			wp_set_script_translations( 'tdvb-td-viewer-editor-script', '3d-viewer-block', TDVB_DIR_PATH . 'languages' );
 		}
 
 		function enqueueBlockAssets() {
@@ -70,10 +75,26 @@ if ( !class_exists( 'TDVB3DPlugin' ) ) {
 			}
 
 			wp_register_script_module( self::VIEWER_HANDLE, $src, [], $ver );
+
+			// In the editor the library must reach the canvas iframe, which only receives classic
+			// scripts enqueued on this hook, and WordPress prints script modules in the admin only
+			// from 6.6. So the editor gets a classic tag, turned into type="module" by
+			// moduleScriptTag(), under the same handle the hosts use. A host registers it first.
+			if ( is_admin() ) {
+				wp_register_script( self::VIEWER_HANDLE, $src, [], $ver, true );
+				wp_enqueue_script( self::VIEWER_HANDLE );
+			}
 		}
 
-		function enqueueBlockEditorAssets() {
-			wp_enqueue_script_module( self::VIEWER_HANDLE );
+		/**
+		 * model-viewer is an ES module; the classic tag printed for the editor needs type="module".
+		 * A host plugin filters the same handle and may already have rewritten the tag.
+		 */
+		function moduleScriptTag( $tag, $handle ) {
+			if ( self::VIEWER_HANDLE !== $handle || false !== strpos( $tag, 'type="module"' ) ) {
+				return $tag;
+			}
+			return str_replace( '<script ', '<script type="module" ', $tag );
 		}
 	}
 	new TDVB3DPlugin;

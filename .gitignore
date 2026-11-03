@@ -3,3 +3,7 @@ node_modules
 *.zip
 embed
 build
+
+# Tooling output
+.playwright-mcp
+.DS_Store
