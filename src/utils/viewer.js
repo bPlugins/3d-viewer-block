@@ -34,15 +34,17 @@ export const viewerClasses = attributes => {
 /** Class list for the `.tdvbControls` element. render.php builds the same list. */
 export const controlsClasses = attributes => 'tdvbControls tdvbControls--' + (attributes.controlsPosition || 'bottom-right');
 
-/** "https://x.com/oak-chair_v2.glb" -> "oak chair v2". render.php applies the same rule in PHP; keep the two identical. */
-const nameFromUrl = url => {
+/** "https://x.com/Oak%20Chair.glb" -> "Oak Chair.glb"; empty when the URL cannot be parsed. */
+const fileFromUrl = url => {
 	try {
-		const file = decodeURIComponent(new URL(url, window.location.href).pathname.split('/').pop());
-		return file.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
+		return decodeURIComponent(new URL(url, window.location.href).pathname.split('/').pop());
 	} catch {
 		return '';
 	}
 };
+
+/** "https://x.com/oak-chair_v2.glb" -> "oak chair v2". render.php applies the same rule in PHP; keep the two identical. */
+const nameFromUrl = url => fileFromUrl(url).replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
 
 /**
  * Attributes set on the `<model-viewer>` element itself; null means "omit".
@@ -75,12 +77,8 @@ const triggerDownload = (href, filename) => {
 };
 
 const filenameFromUrl = (url, fallback) => {
-	try {
-		const name = new URL(url, window.location.href).pathname.split('/').pop();
-		return name && name.includes('.') ? name : fallback;
-	} catch {
-		return fallback;
-	}
+	const name = fileFromUrl(url);
+	return name.includes('.') ? name : fallback;
 };
 
 /** Download the model file. Fetching first forces a download for cross-origin files; a plain link is the fallback. */

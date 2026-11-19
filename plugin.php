@@ -2,7 +2,7 @@
 /**
  * Plugin Name: 3D Viewer Block
  * Description: Display interactive 3D models on the web
- * Version: 1.2.0
+ * Version: 1.2.1
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -10,7 +10,6 @@
  * Text Domain: 3d-viewer-block
  * Domain Path: /languages
  * Requires at least: 6.5
- * Tested up to: 7.1
  * Requires PHP: 7.4
  */
 
@@ -19,13 +18,19 @@ if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // Constants
 if ( !defined( 'TDVB_VERSION' ) ) {
-	define( 'TDVB_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '1.2.0' );
+	define( 'TDVB_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '1.2.1' );
 }
 if ( !defined( 'TDVB_DIR_URL' ) ) {
 	define( 'TDVB_DIR_URL', plugin_dir_url( __FILE__ ) );
 }
 if ( !defined( 'TDVB_DIR_PATH' ) ) {
 	define( 'TDVB_DIR_PATH', plugin_dir_path( __FILE__ ) );
+}
+
+// Black Friday 2026 admin notice; remove with includes/Promo.php after it expires on 5 Dec 2026.
+if ( is_admin() ) {
+	include_once TDVB_DIR_PATH . 'includes/Promo.php';
+	new TDVB\Promo( plugin_basename( __FILE__ ) );
 }
 
 if ( !class_exists( 'TDVB3DPlugin' ) ) {

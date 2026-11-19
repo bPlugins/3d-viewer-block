@@ -4,19 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A bPlugins WordPress plugin that registers one dynamic Gutenberg block, `tdvb/td-viewer`, which renders a `.glb`/`.gltf` model with Google's `<model-viewer>` web component. Built with `@wordpress/scripts`. Published on WordPress.org and deployed through Freemius.
+A bPlugins WordPress plugin that registers one dynamic Gutenberg block, `tdvb/td-viewer`, which renders a `.glb`/`.gltf` model with Google's `<model-viewer>` web component. Built with `@wordpress/scripts`. Distributed only through WordPress.org (the standalone plugin is not on Freemius).
 
 ## Commands
 
 ```bash
 npm install                 # node_modules and build/ are not committed; run npm run build after checkout
 npm start                   # wp-scripts start --webpack-copy-php (watch mode)
-npm run build               # production build into build/
+npm run build               # production build into build/, then npm run zip
 npm run lint                # eslint src   (also runs inside webpack via ESLintPlugin, so lint errors surface during build)
 npm run lint:css            # wp-scripts lint-style
 npm run format              # wp-scripts format
 npm run i18n                # regenerate languages/*.pot/.po/.json/.mo — needs WP-CLI (`wp`) on PATH
-npm run zip                 # zip only the shippable files: build includes languages public index.php plugin.php readme.txt
+npm run zip                 # delete 3d-viewer-block.zip, then zip only the shippable files (build includes languages public index.php plugin.php readme.txt) inside a 3d-viewer-block/ root folder, so a wp-admin upload installs to plugins/3d-viewer-block/
 npm run bundle              # gulp clean + lint + build + i18n + zip (full release bundle)
 npm run fs-deploy           # upload the zip to Freemius; reads DEVELOPER_ID, PRODUCT_ID, PUBLIC_KEY, SECRET_KEY from .env
 npm run embed               # build, then assemble embed/3d-viewer-block/ (the folder host plugins ship)
