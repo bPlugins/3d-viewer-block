@@ -70,8 +70,9 @@ jobs:
         run: git clone --depth 1 https://github.com/bPlugins/bpl-tools.git ../bpl-tools
 
       # bpl-tools imports its own packages (e.g. immer), which resolve from ../bpl-tools/node_modules.
+      # It has no committed lockfile and its peer ranges conflict (react-sortable-hoc wants React 17).
       - name: Install bpl-tools dependencies
-        run: npm install --omit=dev --no-audit --no-fund --no-package-lock
+        run: npm install --omit=dev --no-audit --no-fund --no-package-lock --legacy-peer-deps
         working-directory: ../bpl-tools
 
       - name: ESLint
