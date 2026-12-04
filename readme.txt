@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, 3d, 3d model, 3d viewer, Gutenberg block
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -124,7 +124,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
-= 1.2.0 - 04 Nov 2026 =
+= 1.2.1 - 18 Nov 2026 =
+* Fix: The "Download 3D model" button now saves the file under its real name. Names with spaces or non-English characters no longer come out as "%20" or "%E0%A6…" codes.
+
+= 1.2.0 - 08 Nov 2026 =
 * Update: model-viewer library updated to 4.2.2, the same build used by the 3D Viewer plugin.
 * Fix: No conflict when the 3D Viewer or 3D Viewer Premium plugin is active alongside this block. One copy of the viewer library loads and the block is registered once.
 * Fix: Front-end stylesheet is now built and loaded with the block.

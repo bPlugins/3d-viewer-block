@@ -1,0 +1,152 @@
+name: CI/CD
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run SVN deploy in dry-run mode (do not commit to WordPress.org SVN)'
+        type: boolean
+        default: true
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  php-lint:
+    name: PHP Syntax (${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4']
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP ${{ matrix.php }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+
+      - name: Check PHP syntax
+        run: |
+          find . -type f -name '*.php' \
+            -not -path '*/node_modules/*' \
+            -not -path '*/vendor/*' \
+            -not -path '*/.git/*' \
+            -not -path '*/build/*' \
+            -not -path '*/embed/*' \
+            -print0 | xargs -0 -n1 php -l
+
+  js-check:
+    name: JS Lint & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Checkout bpl-tools dependency
+        run: git clone --depth 1 https://github.com/bPlugins/bpl-tools.git ../bpl-tools
+
+      # bpl-tools imports its own packages (e.g. immer), which resolve from ../bpl-tools/node_modules.
+      # It has no committed lockfile and its peer ranges conflict (react-sortable-hoc wants React 17).
+      - name: Install bpl-tools dependencies
+        run: npm install --omit=dev --no-audit --no-fund --no-package-lock --legacy-peer-deps
+        working-directory: ../bpl-tools
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Build block bundle & package
+        run: npm run build
+
+      - name: Verify build artifacts
+        run: |
+          test -f build/index.js
+          test -f build/index.css
+          test -f build/view.js
+          test -f build/style-index.css
+          test -f build/render.php
+          test -f build/block.json
+          test -f build/controls.json
+          test -f 3d-viewer-block.zip
+          echo "All required build artifacts verified successfully."
+
+      - name: Upload plugin artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3d-viewer-block
+          path: 3d-viewer-block.zip
+          if-no-files-found: error
+
+  release:
+    name: Approve & Release
+    needs: [php-lint, js-check]
+    # Only main ships. A manual run from any other branch builds and tests but never releases.
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download built artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: 3d-viewer-block
+
+      - name: Unpack build for deployment
+        run: |
+          unzip -q 3d-viewer-block.zip
+          cp -R 3d-viewer-block/* .
+          rm -rf 3d-viewer-block
+
+      - name: Get plugin version
+        id: version
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          echo "tag=v$VER" >> "$GITHUB_OUTPUT"
+          echo "clean_version=$VER" >> "$GITHUB_OUTPUT"
+
+      - name: Create Git Tag & GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: Release ${{ steps.version.outputs.tag }}
+          files: 3d-viewer-block.zip
+          generate_release_notes: true
+
+      - name: Deploy to WordPress.org SVN
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        with:
+          # A push to main is always a dry run. A real SVN commit needs a manual run on main
+          # (Actions > CI/CD > Run workflow) with "dry_run" unticked.
+          dry-run: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run }}
+          generate-zip: false
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: 3d-viewer-block
+          VERSION: ${{ steps.version.outputs.clean_version }}
