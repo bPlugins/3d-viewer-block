@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, 3d, 3d model, 3d viewer, Gutenberg block
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -75,6 +75,10 @@ Overall, 3D Viewer Block is a versatile and powerful block plugin that can help 
 [**Advanced Post Block**](https://bplugins.com/products/advanced-post-block/) – Show posts and custom posts in different layouts.
 
 
+= Credits =
+3D models in the screenshots: Glam Velvet Sofa, Chair Damask Purplegold and Sheen Chair from the [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets), © Wayfair, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ceramic Vase and Potted Plant from [Poly Haven](https://polyhaven.com/), CC0.
+
+
 == Installation ==
 
 = From Gutenberg Editor: =
@@ -118,11 +122,21 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Screenshots ==
 
-1. 3D Viewer
-2. Settings
+1. An interactive 3D model on a page. Visitors drag to turn and scroll to zoom, with optional zoom, screenshot, download and fullscreen buttons.
+2. Add a model from the empty block: upload a .glb or .gltf file, or paste a direct link to one.
+3. Settings tab: turn the fullscreen, zoom, screenshot and download buttons on or off and choose their corner.
+4. Style tab: background color, exposure, shadow intensity and progress bar color.
+5. Set a width and height for desktop, tablet and mobile, and preview each device in the editor.
+6. Several viewers side by side in columns, each with its own model, background and buttons.
+7. On phones, visitors touch to turn the model and pinch to zoom.
+8. With the fullscreen button on, visitors turn and zoom the model on the whole screen.
+9. A poster image and loading percentage show until the model is ready.
 
 
 == Changelog ==
+
+= 1.2.2 - 4 Dec 2026 =
+* Fix: Every editor string is now translatable under the plugin's text domain.
 
 = 1.2.1 - 18 Nov 2026 =
 * Fix: The "Download 3D model" button now saves the file under its real name. Names with spaces or non-English characters no longer come out as "%20" or "%E0%A6…" codes.

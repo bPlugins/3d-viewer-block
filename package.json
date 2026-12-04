@@ -1,6 +1,6 @@
 {
 	"name": "3d-viewer-block",
-	"version": "1.2.1",
+	"version": "1.2.2",
 	"description": "Display interactive 3D models on the web.",
 	"author": "Wasek Bellah",
 	"license": "GPL-3.0-or-later",
@@ -21,7 +21,7 @@
 		"bundle": "gulp clean && npm run lint && npm run build && npm run i18n && find . -name '.DS_Store' -delete && npm run zip",
 		"fs-deploy": "gulp freemius-deploy",
 		"embed": "npm run build && node bin/embed.mjs",
-		"embed:free": "node bin/embed.mjs ../3d-viewer/3d-viewer-block",
+		"embed:free": "node bin/embed.mjs ../3d-viewer/3d-viewer-block --host-domain=3d-viewer",
 		"embed:pro": "node bin/embed.mjs ../3d-viewer-premium/3d-viewer-block"
 	},
 	"devDependencies": {

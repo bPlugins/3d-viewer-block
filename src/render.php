@@ -8,22 +8,7 @@
  * @var array $attributes
  */
 if ( !defined( 'ABSPATH' ) ) { exit; }
-
-if ( !function_exists( 'tdvb_controls_config' ) ) {
-	/**
-	 * Control button definitions from controls.json, read once per request however many blocks render.
-	 *
-	 * @return array
-	 */
-	function tdvb_controls_config() {
-		static $controls = null;
-		if ( null === $controls ) {
-			$controls = json_decode( (string) file_get_contents( __DIR__ . '/controls.json' ), true );
-			$controls = is_array( $controls ) ? $controls : [];
-		}
-		return $controls;
-	}
-}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- runs inside WP_Block::render(), not global scope.
 
 // Attributes come from post content, which anyone who can edit the post can hand-craft, so every
 // value is reduced to the shape the sidebar controls produce before it reaches the markup. Values
@@ -138,7 +123,9 @@ $tdvb_svg_kses = [
 	'path'   => [ 'd' => true ],
 	'circle' => [ 'cx' => true, 'cy' => true, 'r' => true ],
 ];
-$tdvb_controls = $tdvb_buttons ? tdvb_controls_config() : [];
+// Control button definitions (icons), shared with the editor through controls.json.
+$tdvb_controls = $tdvb_buttons ? wp_json_file_decode( __DIR__ . '/controls.json', [ 'associative' => true ] ) : [];
+$tdvb_controls = is_array( $tdvb_controls ) ? $tdvb_controls : [];
 // Same class list as controlsClasses() in JS.
 $tdvb_controls_class = 'tdvbControls tdvbControls--' . $tdvb_choice( $attributes['controlsPosition'] ?? 'bottom-right', [ 'bottom-right', 'bottom-left', 'top-right', 'top-left' ], 'bottom-right' );
 

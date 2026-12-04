@@ -3,10 +3,14 @@
  *
  *   node bin/embed.mjs            -> writes embed/3d-viewer-block/
  *   node bin/embed.mjs <target>   -> also copies that folder over <target>
+ *   node bin/embed.mjs <target> --host-domain=3d-viewer
+ *       -> copies build/ only, with the block's text domain rewritten to the host's, so every
+ *          string in the host plugin uses the host's slug (wp.org). The host registers build/
+ *          itself and its own translations cover the strings, so languages/ and embed.php stay out.
  *
  * The target form overwrites files in another plugin. Only run it on request.
  */
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -39,7 +43,39 @@ writeFileSync(join(out, 'VERSION'), `${version}\n`);
 
 console.log(`Assembled embed/3d-viewer-block (v${version}).`);
 
-const target = process.argv[2];
+const args = process.argv.slice(2);
+const target = args.find((arg) => !arg.startsWith('--'));
+const hostDomain = (args.find((arg) => arg.startsWith('--host-domain=')) || '').slice('--host-domain='.length);
+
+if (hostDomain && !/^[a-z0-9-]+$/.test(hostDomain)) {
+	console.error(`Invalid --host-domain: ${hostDomain}`);
+	process.exit(1);
+}
+
+/** The host's copy: build/ with every '3d-viewer-block' text domain replaced by the host's. */
+const hostCopy = (dest) => {
+	mkdirSync(dest, { recursive: true });
+	cpSync(join(out, 'build'), join(dest, 'build'), { recursive: true });
+	cpSync(join(out, 'index.php'), join(dest, 'index.php'));
+	cpSync(join(out, 'VERSION'), join(dest, 'VERSION'));
+	let changed = 0;
+	for (const file of readdirSync(join(dest, 'build'))) {
+		const path = join(dest, 'build', file);
+		let text = readFileSync(path, 'utf8');
+		const before = text;
+		if (file.endsWith('.php')) text = text.replace(/'3d-viewer-block'/g, `'${hostDomain}'`);
+		if (file.endsWith('.js')) {
+			text = text.replace(/"3d-viewer-block"\)/g, `"${hostDomain}")`).replace(/"textdomain":"3d-viewer-block"/g, `"textdomain":"${hostDomain}"`);
+		}
+		if (file === 'block.json') text = text.replace(/"textdomain":\s*"3d-viewer-block"/, `"textdomain": "${hostDomain}"`);
+		if (text !== before) {
+			writeFileSync(path, text);
+			changed++;
+		}
+	}
+	console.log(`Text domain set to "${hostDomain}" in ${changed} build files.`);
+};
+
 if (target) {
 	const dest = resolve(root, target);
 	if (!existsSync(dirname(dest))) {
@@ -47,6 +83,10 @@ if (target) {
 		process.exit(1);
 	}
 	rmSync(dest, { recursive: true, force: true });
-	cpSync(out, dest, { recursive: true });
+	if (hostDomain) {
+		hostCopy(dest);
+	} else {
+		cpSync(out, dest, { recursive: true });
+	}
 	console.log(`Copied to ${dest}.`);
 }

@@ -12,8 +12,21 @@ const plugins = defaultConfig.plugins.filter(p => {
 	return true;
 });
 
+// Fill in the block's text domain on translation calls that have none (shared ../bpl-tools code).
+const textDomainPlugin = require.resolve('./bin/babel-plugin-text-domain.js');
+const rules = defaultConfig.module.rules.map((rule) => {
+	if (!Array.isArray(rule.use)) return rule;
+	return {
+		...rule,
+		use: rule.use.map((use) => (use && typeof use === 'object' && /babel-loader/.test(use.loader || '')
+			? { ...use, options: { ...use.options, plugins: [...(use.options?.plugins || []), [textDomainPlugin, { domain: '3d-viewer-block' }]] } }
+			: use))
+	};
+});
+
 module.exports = {
 	...defaultConfig,
+	module: { ...defaultConfig.module, rules },
 	plugins: [
 		...plugins,
 		new ESLintPlugin(),
