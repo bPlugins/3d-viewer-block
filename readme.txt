@@ -137,6 +137,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 = 1.2.4 - 8 Dec 2026 =
 * Fix: The editor script no longer carries unused notice and color palette code from the shared controls.
+* Update: The block builds from its own source; the shared controls are local copies.
 
 = 1.2.3 - 5 Dec 2026 =
 * Security: The block escapes every attribute where it prints it.

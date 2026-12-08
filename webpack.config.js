@@ -12,7 +12,7 @@ const plugins = defaultConfig.plugins.filter(p => {
 	return true;
 });
 
-// Fill in the block's text domain on translation calls that have none (shared ../bpl-tools code).
+// Fill in the block's text domain on any translation call that has none.
 const textDomainPlugin = require.resolve('./bin/babel-plugin-text-domain.js');
 const rules = defaultConfig.module.rules.map((rule) => {
 	if (!Array.isArray(rule.use)) return rule;

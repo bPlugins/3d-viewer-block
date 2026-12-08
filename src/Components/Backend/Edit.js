@@ -2,8 +2,7 @@ import { useEffect, useRef } from 'react';
 import { __ } from '@wordpress/i18n';
 import { useBlockProps } from '@wordpress/block-editor';
 
-import { tabController } from '../../../../bpl-tools/utils/functions';
-import useIframeAssetSync from '../../../../bpl-tools/hooks/useIframeAssetSync';
+import { tabController, useIframeAssetSync } from '../../utils/editor';
 
 import Settings from './Settings/Settings';
 import Placeholder from './Placeholder';

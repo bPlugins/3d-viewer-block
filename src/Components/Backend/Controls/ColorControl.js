@@ -1,7 +1,7 @@
 import { ColorPicker, Dropdown, PanelRow } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 
-import Label from '../../../../../bpl-tools/Components/Label/Label';
+import Label from './Label';
 import './ColorControl.scss';
 
 const EMPTY = [];

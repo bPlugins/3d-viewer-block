@@ -3,14 +3,12 @@ import { useSelect } from '@wordpress/data';
 import { InspectorControls, BlockControls, AlignmentToolbar } from '@wordpress/block-editor';
 import { Button, PanelBody, PanelRow, ToggleControl, SelectControl, RangeControl, TabPanel, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
-import Label from '../../../../../bpl-tools/Components/Label/Label';
-import HelpPanel from '../../../../../bpl-tools/Components/HelpPanel/HelpPanel';
-import { InlineDetailMediaUpload, MediaEditControl } from '../../../../../bpl-tools/Components/MediaControl/MediaControl';
-import Device from '../../../../../bpl-tools/Components/Device/Device';
-import { pxUnit, perUnit, emUnit } from '../../../../../bpl-tools/utils/options';
-
-import { loadingTypes, modelMimeTypes, controlsPositions } from '../../../utils/options';
+import { loadingTypes, modelMimeTypes, controlsPositions, sizeUnits as units } from '../../../utils/options';
 import { panelIcons } from '../../../utils/icons';
+import Label from '../Controls/Label';
+import HelpPanel from '../Controls/HelpPanel';
+import { InlineDetailMediaUpload, MediaEditControl } from '../Controls/MediaControl';
+import Device from '../Controls/Device';
 import Notice from '../Controls/Notice';
 import ColorControl from '../Controls/ColorControl';
 
@@ -21,8 +19,6 @@ const ColorField = ({ label, value, onChange }) => <div className='tdvbColorFiel
 </div>;
 
 const PanelTitle = ({ icon, children }) => <span className='tdvbPanelTitle'>{panelIcons[icon]}{children}</span>;
-
-const units = [pxUnit(), perUnit(), emUnit()];
 
 // Per-device attribute names. Desktop keeps the original width/height attributes.
 const sizeAttr = (device, dimension) => 'desktop' === device ? dimension : dimension + device.charAt(0).toUpperCase() + device.slice(1);

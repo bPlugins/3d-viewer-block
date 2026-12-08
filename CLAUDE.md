@@ -28,13 +28,13 @@ There are no automated tests.
 
 `gulp clean` (run by `npm run bundle`) deletes `build/*`, `languages/*` and every `*.zip` in the plugin root. Treat `bundle` and `clean` as destructive and confirm before running them.
 
-## Hard external dependency: `bpl-tools`
+## Shared controls are local copies
 
-The editor code imports shared bPlugins components by relative path from the sibling plugin directory `wp-content/plugins/bpl-tools` (e.g. `../../../../bpl-tools/Components/MediaControl/MediaControl` from `src/Components/Backend/`). It is not an npm dependency and is not in this repo. The build fails if `bpl-tools` is not checked out next to this plugin. Used pieces: `Label`, `HelpPanel`, `MediaControl` (`InlineDetailMediaUpload`, `MediaEditControl`), `Device`, `utils/options` (unit helpers), `utils/functions` (`tabController`), `hooks/useIframeAssetSync`.
+The block builds on its own: nothing is imported from the sibling `bpl-tools` folder (ESLint's `no-restricted-imports` rule fails the build if an import returns). The controls it uses are local copies in `src/Components/Backend/Controls/` (`Label`, `HelpPanel`, `MediaControl` with `InlineDetailMediaUpload` and `MediaEditControl`, `Device`, `Notice`, `ColorControl`), the unit list is `sizeUnits` in `src/utils/options.js`, and `tabController` and `useIframeAssetSync` are in `src/utils/editor.js`. They keep bpl-tools' `bPl*` class names, which `src/editor.scss` restyles.
 
-`Notice` and `ColorControl` are local copies in `src/Components/Backend/Controls/` (since 1.2.4). Never import bpl-tools' own: they bundle the premium notice type and the Global Colors palette with its `upgradeUrl`, which the hosts may not ship on wp.org. After a build, `build/index.js` and `build/index.css` must not contain `premium`, `upgradeUrl` or `global-colors`.
+Extend the local copies; never import bpl-tools' own. Its `Notice` and `ColorControl` bundle the premium notice type and the Global Colors palette with its `upgradeUrl`, which the hosts may not ship on wp.org. After a build, `build/index.js` and `build/index.css` must not contain `premium`, `upgradeUrl` or `global-colors`.
 
-Accessibility work targets the front end only (the viewer markup from `render.php`, mirrored in the editor preview by `TDViewer.js`/`Controls.js`). The sidebar otherwise uses the bpl-tools controls as they are.
+Accessibility work targets the front end only (the viewer markup from `render.php`, mirrored in the editor preview by `TDViewer.js`/`Controls.js`). The sidebar otherwise uses the local controls as they are.
 
 ## Architecture
 
@@ -52,7 +52,7 @@ Accessibility work targets the front end only (the viewer markup from `render.ph
 
 **Editor**
 - `src/index.js` → `Components/Backend/Edit.js`. Because `<model-viewer>` does not reliably pick up attribute changes through React, `Edit.js` clears the `.tdvbViewerSlot` container inside `Components/Common/TDViewer.js` and imperatively recreates the element in a `useEffect` whenever a viewer attribute changes, then calls `bindViewer` so the buttons work in the editor too. When adding a viewer option: add the attribute to block.json, to `modelViewerAttributes`/`viewerVars` in `viewer.js`, to the matching map in `render.php`, and to the effect's dependency list in `Edit.js`.
-- `Components/Backend/Settings/Settings.js` holds `InspectorControls` as a two-tab panel (`Settings`: 3D Model, Interaction, Controls, Loading; `Style`: Size, Appearance) and `BlockControls` (media edit button, left/center/right alignment). Per-device sizes use bpl-tools' `Device` switcher; desktop keeps the original `width`/`height` attributes, tablet and mobile use `widthTablet` etc. and inherit when empty.
+- `Components/Backend/Settings/Settings.js` holds `InspectorControls` as a two-tab panel (`Settings`: 3D Model, Interaction, Controls, Loading; `Style`: Size, Appearance) and `BlockControls` (media edit button, left/center/right alignment). Per-device sizes use the local `Device` switcher; desktop keeps the original `width`/`height` attributes, tablet and mobile use `widthTablet` etc. and inherit when empty.
 - `Components/Backend/Placeholder.js` is the empty state (link field + upload button) shown until a model is set.
 - Editor-only styles live in `src/editor.scss` (built to `build/index.css`). Front-end styles live in `src/style.scss`, imported from `index.js` and extracted by wp-scripts into `build/style-index.css`, which `block.json` references as `style`.
 
@@ -64,7 +64,7 @@ Accessibility work targets the front end only (the viewer markup from `render.ph
 - Prefixes: PHP class `TDVB3DPlugin`, namespace `TDVB`, constants `BP3D_*`/`TDVB_*`, JS/CSS custom property prefix `tdvb`, CSS class `tdvb3DViewerBlock`, block wrapper class `.wp-block-tdvb-td-viewer`.
 - Text domain is `3d-viewer-block` (changed from `3d-viewer` in 1.2.0 to match the slug). `plugin.php` loads `languages/` for non-wordpress.org installs and `embed.php` loads the same folder for embedded copies; the hosts' own `3d-viewer` domain does not cover this block's strings.
 - Version must be bumped in five places: the `Version:` header and the `TDVB_VERSION` define in `plugin.php`, `version` in `src/block.json` (cache-busts `file:` styles), `Stable tag` plus changelog in `readme.txt`, and `version` in `package.json` (written into the embed folder's `VERSION` file). User-facing docs per release live in `.docs/<version>.md`.
-- `webpack.config.js` extends the wp-scripts config, strips the RTL CSS plugin, adds `ESLintPlugin`, and narrows wp-scripts' style split so only this plugin's `src/style.scss` lands in `style-index.css`. Without that, every `style.scss` imported from `bpl-tools` would ship to the front end; with `optimization: {}` (the pre-1.2.0 setup) no front-end CSS was emitted at all.
+- `webpack.config.js` extends the wp-scripts config, strips the RTL CSS plugin, adds `ESLintPlugin`, and narrows wp-scripts' style split so only this plugin's `src/style.scss` lands in `style-index.css`. Without that, every other `style.scss` an editor file imports would ship to the front end; with `optimization: {}` (the pre-1.2.0 setup) no front-end CSS was emitted at all.
 - Brand is **bPlugins** (author, support links, HelpPanel docs link). Do not mix with MicroPlugins.
 
 ## Rules for every change
