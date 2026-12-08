@@ -30,9 +30,11 @@ There are no automated tests.
 
 ## Hard external dependency: `bpl-tools`
 
-The editor code imports shared bPlugins components by relative path from the sibling plugin directory `wp-content/plugins/bpl-tools` (e.g. `../../../../bpl-tools/Components/MediaControl/MediaControl` from `src/Components/Backend/`). It is not an npm dependency and is not in this repo. The build fails if `bpl-tools` is not checked out next to this plugin. Used pieces: `Label`, `HelpPanel`, `Notice`, `MediaControl` (`InlineDetailMediaUpload`, `MediaEditControl`), `ColorControl`, `Device`, `utils/options` (unit helpers), `utils/functions` (`tabController`), `hooks/useIframeAssetSync`.
+The editor code imports shared bPlugins components by relative path from the sibling plugin directory `wp-content/plugins/bpl-tools` (e.g. `../../../../bpl-tools/Components/MediaControl/MediaControl` from `src/Components/Backend/`). It is not an npm dependency and is not in this repo. The build fails if `bpl-tools` is not checked out next to this plugin. Used pieces: `Label`, `HelpPanel`, `MediaControl` (`InlineDetailMediaUpload`, `MediaEditControl`), `Device`, `utils/options` (unit helpers), `utils/functions` (`tabController`), `hooks/useIframeAssetSync`.
 
-Accessibility work targets the front end only (the viewer markup from `render.php`, mirrored in the editor preview by `TDViewer.js`/`Controls.js`). The sidebar deliberately uses the bpl-tools controls as they are.
+`Notice` and `ColorControl` are local copies in `src/Components/Backend/Controls/` (since 1.2.4). Never import bpl-tools' own: they bundle the premium notice type and the Global Colors palette with its `upgradeUrl`, which the hosts may not ship on wp.org. After a build, `build/index.js` and `build/index.css` must not contain `premium`, `upgradeUrl` or `global-colors`.
+
+Accessibility work targets the front end only (the viewer markup from `render.php`, mirrored in the editor preview by `TDViewer.js`/`Controls.js`). The sidebar otherwise uses the bpl-tools controls as they are.
 
 ## Architecture
 

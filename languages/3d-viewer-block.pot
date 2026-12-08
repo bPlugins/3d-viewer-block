@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T13:51:58+00:00\n"
+"POT-Creation-Date: 2026-12-05T02:49:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: 3d-viewer-block\n"
@@ -34,95 +34,49 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: build/render.php:63
+#: build/render.php:47
 #: build/index.js:1
 msgid "3D model"
 msgstr ""
 
-#: build/render.php:131
+#: build/render.php:115
 #: build/index.js:1
 msgid "Zoom in"
 msgstr ""
 
-#: build/render.php:132
+#: build/render.php:116
 #: build/index.js:1
 msgid "Zoom out"
 msgstr ""
 
-#: build/render.php:133
+#: build/render.php:117
 #: build/index.js:1
 msgid "Take screenshot"
 msgstr ""
 
-#: build/render.php:134
+#: build/render.php:118
 #: build/index.js:1
 msgid "Download 3D model"
 msgstr ""
 
-#: build/render.php:135
+#: build/render.php:119
 #: build/index.js:1
 msgid "Fullscreen"
 msgstr ""
 
-#: build/render.php:154
+#: build/render.php:140
 #: build/index.js:1
 msgid "Loading 3D model"
 msgstr ""
 
-#: build/render.php:159
+#: build/render.php:145
 #: build/index.js:1
 msgid "3D viewer controls"
 msgstr ""
 
-#: build/render.php:176
+#: build/render.php:162
 #: build/index.js:1
 msgid "The 3D model could not be loaded."
-msgstr ""
-
-#: includes/Promo.php:123
-msgid "Upgrade to Pro & Save 45% This Black Friday!"
-msgstr ""
-
-#: includes/Promo.php:411
-msgid "FLAT 45% OFF!"
-msgstr ""
-
-#. translators: %s: discount badge, e.g. "FLAT 45% OFF!"
-#: includes/Promo.php:429
-#, php-format
-msgid "3D Viewer's Biggest Black Friday Sale is Live – %s"
-msgstr ""
-
-#: includes/Promo.php:432
-msgid "The biggest deal of the year just arrived early! This is your once-a-year opportunity to upgrade to 3D Viewer Premium at an exclusive price."
-msgstr ""
-
-#: includes/Promo.php:435
-msgid "Hotspots & Annotations"
-msgstr ""
-
-#: includes/Promo.php:436
-msgid "Real-Time 3D Product Configuration"
-msgstr ""
-
-#: includes/Promo.php:437
-msgid "WooCommerce 3D Gallery"
-msgstr ""
-
-#: includes/Promo.php:438
-msgid "More 3D Formats"
-msgstr ""
-
-#: includes/Promo.php:439
-msgid "AR on Product Pages"
-msgstr ""
-
-#: includes/Promo.php:445
-msgid "Unlock PRO Features →"
-msgstr ""
-
-#: includes/Promo.php:450
-msgid "Dismiss"
 msgstr ""
 
 #: build/index.js:1
