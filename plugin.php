@@ -1,12 +1,12 @@
 <?php
 /**
- * Plugin Name: 3D Viewer Block
+ * Plugin Name: 3D Viewer Block – Bring Your Products to Life with Interactive 3D
  * Description: Display interactive 3D models on the web
  * Version: 1.2.4
  * Author: bPlugins
  * Author URI: https://bplugins.com
- * License: GPLv3
- * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
+ * License: GPLv3 or later
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: 3d-viewer-block
  * Domain Path: /languages
  * Requires at least: 6.5
@@ -18,7 +18,7 @@ if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // Constants
 if ( !defined( 'TDVB_VERSION' ) ) {
-	define( 'TDVB_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '1.2.4' );
+	define( 'TDVB_VERSION', '1.2.4' );
 }
 if ( !defined( 'TDVB_DIR_URL' ) ) {
 	define( 'TDVB_DIR_URL', plugin_dir_url( __FILE__ ) );
@@ -55,8 +55,7 @@ if ( !class_exists( 'TDVB3DPlugin' ) ) {
 			}
 			register_block_type( TDVB_DIR_PATH . 'build' );
 
-			// Translations shipped in the plugin (Freemius builds); wordpress.org installs are covered by WP itself.
-			load_plugin_textdomain( '3d-viewer-block', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+			// PHP strings load from wordpress.org language packs on their own; the editor script needs this call.
 			wp_set_script_translations( 'tdvb-td-viewer-editor-script', '3d-viewer-block', TDVB_DIR_PATH . 'languages' );
 		}
 

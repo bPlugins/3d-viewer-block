@@ -19,56 +19,93 @@ if( !class_exists( __NAMESPACE__ . '\TDVBUploadMimes' ) ){
 		return $mimes;
 	}
 
-	public function wpCheckFiletypeAndExt( $data, $file, $filename, $mimes, $real_mime=null ){
+	public function wpCheckFiletypeAndExt( $data, $file, $filename, $mimes, $real_mime = null ) {
 		$ext = strtolower( pathinfo( $filename, PATHINFO_EXTENSION ) );
 
-		if( $ext == 'glb' || $ext == 'gltf' || $ext == 'bin' ){
-			// Prevent malicious double extensions
-			$is_malicious = false;
-			foreach ( ['php', 'phtml', 'exe', 'sh', 'cgi', 'pl', 'py'] as $bad_ext ) {
-				if ( strpos( strtolower( $filename ), '.' . $bad_ext . '.' ) !== false ) {
-					$is_malicious = true;
-					break;
-				}
-			}
-			if ( $is_malicious ) {
-				return $data;
-			}
-
-			// Validate file content to prevent masquerading
-			$is_valid = false;
-			if ( ! empty( $file ) && file_exists( $file ) ) {
-				if ( $ext === 'glb' ) {
-					// GLB files start with magic bytes "glTF"
-					$magic = file_get_contents( $file, false, null, 0, 4 );
-					if ( $magic === 'glTF' ) {
-						$is_valid = true;
-					}
-				} elseif ( $ext === 'gltf' ) {
-					// GLTF files are JSON, should start with '{'
-					$content = file_get_contents( $file, false, null, 0, 100 );
-					if ( $content !== false && strpos( ltrim( $content ), '{' ) === 0 ) {
-						$is_valid = true;
-					}
-				} elseif ( $ext === 'bin' ) {
-					$is_valid = true;
-				}
-			}
-
-			if ( ! $is_valid ) {
-				return $data;
-			}
-
-			if ( $ext === 'bin' ) {
-				$type = 'application/octet-stream';
-			} else {
-				$type = 'model/gltf-binary';
-			}
-			$proper_filename = '';
-			return compact('ext', 'type', 'proper_filename');
-		}else {
+		if ( ! in_array( $ext, [ 'glb', 'gltf', 'bin' ], true ) ) {
 			return $data;
 		}
+
+		// A caller with its own narrower allow-list (another plugin's uploader) keeps core's decision.
+		if ( ! self::extensionAllowed( $ext, is_array( $mimes ) ? $mimes : get_allowed_mime_types() ) ) {
+			return $data;
+		}
+
+		// A refusal has to be spelled out: core accepts these extensions because uploadMimes() registered
+		// them, so returning $data could let the file through. Same checks as the 3D Viewer plugin.
+		$reject = [ 'ext' => false, 'type' => false, 'proper_filename' => false ];
+
+		// Double extensions such as script.php.glb.
+		$parts = explode( '.', strtolower( (string) $filename ) );
+		array_pop( $parts );
+		if ( array_intersect( $parts, self::DANGEROUS_EXTENSIONS ) ) {
+			return $reject;
+		}
+
+		// Markup or script renamed to a model extension.
+		if ( $real_mime && preg_match( '/php|html|xml|svg|javascript|ecmascript/i', (string) $real_mime ) ) {
+			return $reject;
+		}
+		if ( self::isMarkup( $file ) ) {
+			return $reject;
+		}
+
+		// Content checks for the model formats; .bin buffers are raw binary with no signature.
+		$is_valid = false;
+		if ( ! empty( $file ) && is_readable( $file ) ) {
+			if ( 'glb' === $ext ) {
+				// GLB files start with the magic bytes "glTF".
+				$is_valid = 'glTF' === file_get_contents( $file, false, null, 0, 4 );
+			} elseif ( 'gltf' === $ext ) {
+				// glTF files are JSON.
+				$content  = file_get_contents( $file, false, null, 0, 100 );
+				$is_valid = false !== $content && 0 === strpos( ltrim( $content ), '{' );
+			} else {
+				$is_valid = true;
+			}
+		}
+
+		if ( ! $is_valid ) {
+			return $data;
+		}
+
+		$type            = 'bin' === $ext ? 'application/octet-stream' : 'model/gltf-binary';
+		$proper_filename = '';
+		return compact( 'ext', 'type', 'proper_filename' );
+	}
+
+	const DANGEROUS_EXTENSIONS = [ 'php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'phar', 'cgi', 'pl', 'py', 'asp', 'aspx', 'jsp', 'exe', 'bat', 'cmd', 'sh', 'js', 'html', 'htm' ];
+
+	/** Tags no glTF file or buffer contains, with or without a namespace prefix. */
+	const MARKUP_TAGS = '/<\s*(!doctype\s+html|(?:[\w.-]+:)?(html|body|script|iframe|svg|object|embed|img|div|style|a\s+href))\b/i';
+
+	/** The openings a browser reads as HTML when the server sends no content type. */
+	const SNIFFED_AS_HTML = '/^<(?:!--|(?:!doctype\s+html|html|head|script|iframe|h1|div|font|table|a|style|title|b|body|br|p)[\s>])/i';
+
+	/** Whether $ext is in a core-style mime map whose keys may be `jpg|jpeg|jpe`. */
+	private static function extensionAllowed( $ext, array $mimes ) {
+		foreach ( array_keys( $mimes ) as $exts ) {
+			if ( in_array( $ext, explode( '|', strtolower( (string) $exts ) ), true ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Whether the start of the file holds HTML, SVG or script that a browser could render. Reads 4 KB,
+	 * as browsers skip that much leading whitespace when they sniff a file served without a type.
+	 */
+	private static function isMarkup( $file ) {
+		$head = ( $file && is_readable( $file ) ) ? (string) file_get_contents( $file, false, null, 0, 4096 ) : '';
+		if ( preg_match( '/^(\xFF\xFE|\xFE\xFF|<\x00|\x00<)/', $head ) ) {
+			$head = str_replace( "\0", '', $head );
+		}
+		if ( preg_match( self::MARKUP_TAGS, substr( $head, 0, 1024 ) ) ) {
+			return true;
+		}
+		$text = ltrim( (string) preg_replace( '/^(\xEF\xBB\xBF|\xFF\xFE|\xFE\xFF)/', '', $head ), " \t\n\r\0\x0B\x0C" );
+		return '' !== $text && (bool) preg_match( self::SNIFFED_AS_HTML, $text );
 	}
 	}
 	new TDVBUploadMimes();

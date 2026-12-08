@@ -29,7 +29,7 @@ const Edit = props => {
 		const container = slot.current;
 		if (!container) return;
 
-		container.innerHTML = '';
+		container.replaceChildren();
 
 		const viewer = document.createElement('model-viewer');
 		Object.entries(modelViewerAttributes(attributes, __('3D model', '3d-viewer-block'))).forEach(([name, value]) => {
@@ -46,7 +46,11 @@ const Edit = props => {
 			progress.setAttribute('aria-valuemin', '0');
 			progress.setAttribute('aria-valuemax', '100');
 			progress.setAttribute('aria-valuenow', '0');
-			progress.innerHTML = '<span class="tdvbProgress__pct" aria-hidden="true">0%</span>';
+			const pct = document.createElement('span');
+			pct.className = 'tdvbProgress__pct';
+			pct.setAttribute('aria-hidden', 'true');
+			pct.textContent = '0%';
+			progress.appendChild(pct);
 			viewer.appendChild(progress);
 		}
 

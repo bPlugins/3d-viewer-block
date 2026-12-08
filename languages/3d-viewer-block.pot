@@ -1,22 +1,22 @@
 # Copyright (C) 2026 bPlugins
-# This file is distributed under the GPLv3.
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: 3D Viewer Block 1.2.2\n"
+"Project-Id-Version: 3D Viewer Block – Bring Your Products to Life with Interactive 3D 1.2.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/3d-viewer-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-05T02:49:33+00:00\n"
+"POT-Creation-Date: 2026-12-08T17:54:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: 3d-viewer-block\n"
 
 #. Plugin Name of the plugin
 #: plugin.php
-msgid "3D Viewer Block"
+msgid "3D Viewer Block – Bring Your Products to Life with Interactive 3D"
 msgstr ""
 
 #. Description of the plugin
@@ -39,44 +39,72 @@ msgstr ""
 msgid "3D model"
 msgstr ""
 
-#: build/render.php:115
+#: build/render.php:107
 #: build/index.js:1
 msgid "Zoom in"
 msgstr ""
 
-#: build/render.php:116
+#: build/render.php:108
 #: build/index.js:1
 msgid "Zoom out"
 msgstr ""
 
-#: build/render.php:117
+#: build/render.php:109
 #: build/index.js:1
 msgid "Take screenshot"
 msgstr ""
 
-#: build/render.php:118
+#: build/render.php:110
 #: build/index.js:1
 msgid "Download 3D model"
 msgstr ""
 
-#: build/render.php:119
+#: build/render.php:111
 #: build/index.js:1
 msgid "Fullscreen"
 msgstr ""
 
-#: build/render.php:140
+#: build/render.php:145
 #: build/index.js:1
 msgid "Loading 3D model"
 msgstr ""
 
-#: build/render.php:145
+#: build/render.php:150
 #: build/index.js:1
 msgid "3D viewer controls"
 msgstr ""
 
-#: build/render.php:162
+#: build/render.php:167
 #: build/index.js:1
 msgid "The 3D model could not be loaded."
+msgstr ""
+
+#: build/index.js:1
+msgid "Auto"
+msgstr ""
+
+#: build/index.js:1
+msgid "Lazy"
+msgstr ""
+
+#: build/index.js:1
+msgid "Eager"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top left"
 msgstr ""
 
 #: build/index.js:1
@@ -108,295 +136,15 @@ msgid "Edit Image:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Palette"
+msgid "Desktop"
 msgstr ""
 
 #: build/index.js:1
-msgid "Custom"
+msgid "Tablet"
 msgstr ""
 
 #: build/index.js:1
-msgid "Global Colors"
-msgstr ""
-
-#: build/index.js:1
-msgid "Customize"
-msgstr ""
-
-#: build/index.js:1
-msgid "Theme Colors"
-msgstr ""
-
-#: build/index.js:1
-msgid "Reset"
-msgstr ""
-
-#: build/index.js:1
-msgid "Color:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Normal"
-msgstr ""
-
-#: build/index.js:1
-msgid "Hover"
-msgstr ""
-
-#: build/index.js:1
-msgid "Solid"
-msgstr ""
-
-#: build/index.js:1
-msgid "Dashed"
-msgstr ""
-
-#: build/index.js:1
-msgid "Dotted"
-msgstr ""
-
-#: build/index.js:1
-msgid "Double"
-msgstr ""
-
-#: build/index.js:1
-msgid "Groove"
-msgstr ""
-
-#: build/index.js:1
-msgid "Inset"
-msgstr ""
-
-#: build/index.js:1
-msgid "Outset"
-msgstr ""
-
-#: build/index.js:1
-msgid "Ridge"
-msgstr ""
-
-#: build/index.js:1
-msgid "All Sides"
-msgstr ""
-
-#: build/index.js:1
-msgid "Top"
-msgstr ""
-
-#: build/index.js:1
-msgid "Right"
-msgstr ""
-
-#: build/index.js:1
-msgid "Bottom"
-msgstr ""
-
-#: build/index.js:1
-msgid "Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Top Right"
-msgstr ""
-
-#: build/index.js:1
-msgid "Top Bottom"
-msgstr ""
-
-#: build/index.js:1
-msgid "Top Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Top Right Bottom"
-msgstr ""
-
-#: build/index.js:1
-msgid "Top Right Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Top Bottom Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Right Bottom"
-msgstr ""
-
-#: build/index.js:1
-msgid "Right Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Right Bottom Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Bottom Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Rose Pink"
-msgstr ""
-
-#: build/index.js:1
-msgid "Sky Blue"
-msgstr ""
-
-#: build/index.js:1
-msgid "Sunset Orange"
-msgstr ""
-
-#: build/index.js:1
-msgid "Emerald Green"
-msgstr ""
-
-#: build/index.js:1
-msgid "Lavender Red"
-msgstr ""
-
-#: build/index.js:1
-msgid "Violet Purple"
-msgstr ""
-
-#: build/index.js:1
-msgid "Gradient"
-msgstr ""
-
-#: build/index.js:1
-msgid "Default"
-msgstr ""
-
-#: build/index.js:1
-msgid "Auto"
-msgstr ""
-
-#: build/index.js:1
-msgid "Hidden"
-msgstr ""
-
-#: build/index.js:1
-msgid "Visible"
-msgstr ""
-
-#: build/index.js:1
-msgid "Scroll"
-msgstr ""
-
-#: build/index.js:1
-msgid "None"
-msgstr ""
-
-#: build/index.js:1
-msgid "Fade Up"
-msgstr ""
-
-#: build/index.js:1
-msgid "Fade Down"
-msgstr ""
-
-#: build/index.js:1
-msgid "Fade Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Fade Right"
-msgstr ""
-
-#: build/index.js:1
-msgid "Fade Up Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Fade Up Right"
-msgstr ""
-
-#: build/index.js:1
-msgid "Fade Down Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Fade Down Right"
-msgstr ""
-
-#: build/index.js:1
-msgid "Flip Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Flip Right"
-msgstr ""
-
-#: build/index.js:1
-msgid "Flip Up"
-msgstr ""
-
-#: build/index.js:1
-msgid "Flip Down"
-msgstr ""
-
-#: build/index.js:1
-msgid "Zoom In"
-msgstr ""
-
-#: build/index.js:1
-msgid "Zoom In Up"
-msgstr ""
-
-#: build/index.js:1
-msgid "Zoom In Down"
-msgstr ""
-
-#: build/index.js:1
-msgid "Zoom In Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Zoom In Right"
-msgstr ""
-
-#: build/index.js:1
-msgid "Zoom Out"
-msgstr ""
-
-#: build/index.js:1
-msgid "Zoom Out Up"
-msgstr ""
-
-#: build/index.js:1
-msgid "Zoom Out Down"
-msgstr ""
-
-#: build/index.js:1
-msgid "Zoom Out Right"
-msgstr ""
-
-#: build/index.js:1
-msgid "Zoom Out Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Lazy"
-msgstr ""
-
-#: build/index.js:1
-msgid "Eager"
-msgstr ""
-
-#: build/index.js:1
-msgid "Bottom right"
-msgstr ""
-
-#: build/index.js:1
-msgid "Bottom left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Top right"
-msgstr ""
-
-#: build/index.js:1
-msgid "Top left"
+msgid "Mobile"
 msgstr ""
 
 #: build/index.js:1

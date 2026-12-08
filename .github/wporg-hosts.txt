@@ -1,0 +1,2 @@
+jcgt.org  # citation URL in a code comment in public/js/model-viewer.min.js; never requested
+unlicense.org  # link in the Draco licence text, public/licenses/draco-LICENSE.txt; never requested
