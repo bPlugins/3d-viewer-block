@@ -4,8 +4,8 @@
  *   node bin/embed.mjs            -> writes embed/3d-viewer-block/
  *   node bin/embed.mjs <target>   -> also copies that folder over <target>
  *   node bin/embed.mjs <target> --host-domain=3d-viewer
- *       -> copies build/ only, with the block's text domain rewritten to the host's, so every
- *          string in the host plugin uses the host's slug (wp.org). The host registers build/
+ *       -> copies build/ only, with the block's text domain and Help panel slug (the "Rate Plugin"
+ *          link) rewritten to the host's, so every string in the host plugin uses the host's slug (wp.org). The host registers build/
  *          itself and its own translations cover the strings, so languages/ and embed.php stay out.
  *
  * The target form overwrites files in another plugin. Only run it on request.
@@ -66,6 +66,14 @@ const hostCopy = (dest) => {
 		if (file.endsWith('.php')) text = text.replace(/'3d-viewer-block'/g, `'${hostDomain}'`);
 		if (file.endsWith('.js')) {
 			text = text.replace(/"3d-viewer-block"\)/g, `"${hostDomain}")`).replace(/"textdomain":"3d-viewer-block"/g, `"textdomain":"${hostDomain}"`);
+		}
+		// The Help panel's "Rate Plugin" link is built from this slug: it must open the host's review page.
+		if (file === 'index.js') {
+			if (!/slug:"3d-viewer-block"/.test(text)) {
+				console.error('index.js no longer holds slug:"3d-viewer-block"; update the review-link rewrite.');
+				process.exit(1);
+			}
+			text = text.replace(/slug:"3d-viewer-block"/g, `slug:"${hostDomain}"`);
 		}
 		if (file === 'block.json') text = text.replace(/"textdomain":\s*"3d-viewer-block"/, `"textdomain": "${hostDomain}"`);
 		if (text !== before) {
