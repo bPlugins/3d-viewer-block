@@ -127,7 +127,8 @@ $tdvb_wrapper_attributes = get_block_wrapper_attributes( [
 ?>
 <div <?php echo wp_kses_data( $tdvb_wrapper_attributes ); ?>>
 	<div class="<?php echo esc_attr( implode( ' ', $tdvb_classes ) ); ?>" style="<?php echo esc_attr( $tdvb_style ); ?>">
-		<model-viewer<?php
+		<model-viewer
+		<?php
 		foreach ( $tdvb_mv_attrs as $tdvb_name => $tdvb_value ) {
 			if ( null === $tdvb_value ) {
 				continue;
@@ -140,7 +141,8 @@ $tdvb_wrapper_attributes = get_block_wrapper_attributes( [
 				echo ' ' . esc_attr( $tdvb_name ) . '="' . esc_attr( $tdvb_value ) . '"';
 			}
 		}
-		?>>
+		?>
+		>
 			<?php if ( !empty( $attributes['loadingPercentage'] ) ) : ?>
 				<div slot="progress-bar" class="tdvbProgress" role="progressbar" aria-label="<?php esc_attr_e( 'Loading 3D model', '3d-viewer-block' ); ?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="tdvbProgress__pct" aria-hidden="true">0%</span></div>
 			<?php endif; ?>
@@ -148,7 +150,8 @@ $tdvb_wrapper_attributes = get_block_wrapper_attributes( [
 
 		<?php if ( $tdvb_controls ) : ?>
 			<div class="<?php echo esc_attr( $tdvb_controls_class ); ?>" role="group" aria-label="<?php esc_attr_e( '3D viewer controls', '3d-viewer-block' ); ?>">
-				<?php foreach ( $tdvb_controls as $tdvb_control ) :
+				<?php
+				foreach ( $tdvb_controls as $tdvb_control ) :
 					if ( empty( $tdvb_buttons[ $tdvb_control['attribute'] ] ) ) {
 						continue;
 					}
