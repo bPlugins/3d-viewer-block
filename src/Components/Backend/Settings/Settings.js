@@ -3,27 +3,22 @@ import { useSelect } from '@wordpress/data';
 import { InspectorControls, BlockControls, AlignmentToolbar } from '@wordpress/block-editor';
 import { Button, PanelBody, PanelRow, ToggleControl, SelectControl, RangeControl, TabPanel, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
-import Label from '../../../../../bpl-tools/Components/Label/Label';
-import HelpPanel from '../../../../../bpl-tools/Components/HelpPanel/HelpPanel';
-import { InlineDetailMediaUpload, MediaEditControl } from '../../../../../bpl-tools/Components/MediaControl/MediaControl';
-import Notice from '../../../../../bpl-tools/Components/Notice';
-import { ColorControl } from '../../../../../bpl-tools/Components/ColorControl/ColorControl';
-import Device from '../../../../../bpl-tools/Components/Device/Device';
-import { pxUnit, perUnit, emUnit } from '../../../../../bpl-tools/utils/options';
-
-import { loadingTypes, modelMimeTypes, controlsPositions } from '../../../utils/options';
+import { loadingTypes, modelMimeTypes, controlsPositions, sizeUnits as units } from '../../../utils/options';
 import { panelIcons } from '../../../utils/icons';
+import Label from '../Controls/Label';
+import HelpPanel from '../Controls/HelpPanel';
+import { InlineDetailMediaUpload, MediaEditControl } from '../Controls/MediaControl';
+import Device from '../Controls/Device';
+import Notice from '../Controls/Notice';
+import ColorControl from '../Controls/ColorControl';
 
-// ColorControl only offers a reset when a default color exists; these colors default to "none",
-// so a Clear link takes that role.
+// These colors default to "none", so a Clear link resets them.
 const ColorField = ({ label, value, onChange }) => <div className='tdvbColorField'>
 	<ColorControl label={label} value={value} onChange={onChange} />
 	{value && <Button className='tdvbColorField__clear' variant='link' onClick={() => onChange('')}>{__('Clear', '3d-viewer-block')}</Button>}
 </div>;
 
 const PanelTitle = ({ icon, children }) => <span className='tdvbPanelTitle'>{panelIcons[icon]}{children}</span>;
-
-const units = [pxUnit(), perUnit(), emUnit()];
 
 // Per-device attribute names. Desktop keeps the original width/height attributes.
 const sizeAttr = (device, dimension) => 'desktop' === device ? dimension : dimension + device.charAt(0).toUpperCase() + device.slice(1);
@@ -54,7 +49,7 @@ const Settings = ({ attributes, setAttributes }) => {
 					<PanelBody className='bPlPanelBody' title={<PanelTitle icon='model'>{__('3D Model', '3d-viewer-block')}</PanelTitle>}>
 						<Label className=''>{__('Model Source (.glb or .gltf)', '3d-viewer-block')}</Label>
 						<InlineDetailMediaUpload className='tdvbMediaUpload' types={modelMimeTypes} value={model} onChange={val => setAttributes({ model: val, sourceType: 'upload' })} placeholder={__('Enter Model URL', '3d-viewer-block')} />
-						<Notice className='mt10' status='warning' isDismissible={false}>{__('File upload issue? Please refresh this page once, if you just install the plugin from Gutenberg editor.', '3d-viewer-block')}</Notice>
+						<Notice className='mt10' status='warning'>{__('File upload issue? Please refresh this page once, if you just install the plugin from Gutenberg editor.', '3d-viewer-block')}</Notice>
 
 						<InlineDetailMediaUpload className='tdvbMediaUpload mt20' label={__('Poster Image', '3d-viewer-block')} types={['image']} value={poster} onChange={val => setAttributes({ poster: { id: val.id, url: val.url } })} placeholder={__('Enter Image URL', '3d-viewer-block')} />
 						<Notice>{__('Shown while the model loads.', '3d-viewer-block')}</Notice>

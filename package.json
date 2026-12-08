@@ -1,6 +1,6 @@
 {
 	"name": "3d-viewer-block",
-	"version": "1.2.1",
+	"version": "1.2.4",
 	"description": "Display interactive 3D models on the web.",
 	"author": "Wasek Bellah",
 	"license": "GPL-3.0-or-later",
@@ -12,16 +12,13 @@
 		"format": "wp-scripts format",
 		"start": "wp-scripts start --webpack-copy-php",
 		"build": "wp-scripts build --webpack-copy-php && npm run zip",
-		"i18n-pot": "wp i18n make-pot . languages/3d-viewer-block.pot --exclude=\"src,embed\" && cp ./languages/3d-viewer-block.pot ./languages/3d-viewer-block-en_US.po",
-		"i18n-json": "wp i18n make-json languages/ --no-purge",
-		"i18n-mo": "wp i18n make-mo languages/",
-		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
+		"i18n": "wp i18n make-pot . languages/3d-viewer-block.pot --exclude=\"src,embed\"",
 		"plugin-zip": "wp-scripts plugin-zip",
 		"zip": "rm -f 3d-viewer-block.zip && STAGE=$(mktemp -d) && mkdir \"$STAGE/3d-viewer-block\" && cp -R build includes languages public index.php plugin.php readme.txt \"$STAGE/3d-viewer-block/\" && (cd \"$STAGE\" && zip -qr - 3d-viewer-block -x '*.DS_Store') > 3d-viewer-block.zip && rm -rf \"$STAGE\"",
 		"bundle": "gulp clean && npm run lint && npm run build && npm run i18n && find . -name '.DS_Store' -delete && npm run zip",
 		"fs-deploy": "gulp freemius-deploy",
 		"embed": "npm run build && node bin/embed.mjs",
-		"embed:free": "node bin/embed.mjs ../3d-viewer/3d-viewer-block",
+		"embed:free": "node bin/embed.mjs ../3d-viewer/3d-viewer-block --host-domain=3d-viewer",
 		"embed:pro": "node bin/embed.mjs ../3d-viewer-premium/3d-viewer-block"
 	},
 	"devDependencies": {

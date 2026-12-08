@@ -8,22 +8,7 @@
  * @var array $attributes
  */
 if ( !defined( 'ABSPATH' ) ) { exit; }
-
-if ( !function_exists( 'tdvb_controls_config' ) ) {
-	/**
-	 * Control button definitions from controls.json, read once per request however many blocks render.
-	 *
-	 * @return array
-	 */
-	function tdvb_controls_config() {
-		static $controls = null;
-		if ( null === $controls ) {
-			$controls = json_decode( (string) file_get_contents( __DIR__ . '/controls.json' ), true );
-			$controls = is_array( $controls ) ? $controls : [];
-		}
-		return $controls;
-	}
-}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- runs inside WP_Block::render(), not global scope.
 
 // Attributes come from post content, which anyone who can edit the post can hand-craft, so every
 // value is reduced to the shape the sidebar controls produce before it reaches the markup. Values
@@ -117,14 +102,6 @@ $tdvb_mv_attrs = [
 	'exposure'         => $tdvb_number( $attributes['exposure'] ?? 1, 1 ),
 	'shadow-intensity' => $tdvb_number( $attributes['shadowIntensity'] ?? 0, 0 ),
 ];
-$tdvb_mv_html = '';
-foreach ( $tdvb_mv_attrs as $tdvb_name => $tdvb_value ) {
-	if ( null === $tdvb_value ) {
-		continue;
-	}
-	$tdvb_escaped = ( 'src' === $tdvb_name || 'poster' === $tdvb_name ) ? esc_url( $tdvb_value ) : esc_attr( $tdvb_value );
-	$tdvb_mv_html .= '' === $tdvb_value ? ' ' . $tdvb_name : ' ' . $tdvb_name . '="' . $tdvb_escaped . '"';
-}
 
 $tdvb_labels = [
 	'zoomIn'     => __( 'Zoom in', '3d-viewer-block' ),
@@ -138,7 +115,9 @@ $tdvb_svg_kses = [
 	'path'   => [ 'd' => true ],
 	'circle' => [ 'cx' => true, 'cy' => true, 'r' => true ],
 ];
-$tdvb_controls = $tdvb_buttons ? tdvb_controls_config() : [];
+// Control button definitions (icons), shared with the editor through controls.json.
+$tdvb_controls = $tdvb_buttons ? wp_json_file_decode( __DIR__ . '/controls.json', [ 'associative' => true ] ) : [];
+$tdvb_controls = is_array( $tdvb_controls ) ? $tdvb_controls : [];
 // Same class list as controlsClasses() in JS.
 $tdvb_controls_class = 'tdvbControls tdvbControls--' . $tdvb_choice( $attributes['controlsPosition'] ?? 'bottom-right', [ 'bottom-right', 'bottom-left', 'top-right', 'top-left' ], 'bottom-right' );
 
@@ -146,9 +125,22 @@ $tdvb_wrapper_attributes = get_block_wrapper_attributes( [
 	'style' => 'text-align:' . $tdvb_choice( $attributes['alignment'] ?? 'center', [ 'left', 'center', 'right' ], 'center' ) . ';',
 ] );
 ?>
-<div <?php echo $tdvb_wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo wp_kses_data( $tdvb_wrapper_attributes ); ?>>
 	<div class="<?php echo esc_attr( implode( ' ', $tdvb_classes ) ); ?>" style="<?php echo esc_attr( $tdvb_style ); ?>">
-		<model-viewer<?php echo $tdvb_mv_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped per attribute above ?>>
+		<model-viewer<?php
+		foreach ( $tdvb_mv_attrs as $tdvb_name => $tdvb_value ) {
+			if ( null === $tdvb_value ) {
+				continue;
+			}
+			if ( '' === $tdvb_value ) {
+				echo ' ' . esc_attr( $tdvb_name );
+			} elseif ( 'src' === $tdvb_name || 'poster' === $tdvb_name ) {
+				echo ' ' . esc_attr( $tdvb_name ) . '="' . esc_url( $tdvb_value ) . '"';
+			} else {
+				echo ' ' . esc_attr( $tdvb_name ) . '="' . esc_attr( $tdvb_value ) . '"';
+			}
+		}
+		?>>
 			<?php if ( !empty( $attributes['loadingPercentage'] ) ) : ?>
 				<div slot="progress-bar" class="tdvbProgress" role="progressbar" aria-label="<?php esc_attr_e( 'Loading 3D model', '3d-viewer-block' ); ?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="tdvbProgress__pct" aria-hidden="true">0%</span></div>
 			<?php endif; ?>

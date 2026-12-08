@@ -1,22 +1,22 @@
 # Copyright (C) 2026 bPlugins
-# This file is distributed under the GPLv3.
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: 3D Viewer Block 1.2.0\n"
+"Project-Id-Version: 3D Viewer Block – Bring Your Products to Life with Interactive 3D 1.2.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/3d-viewer-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-03T09:07:03+00:00\n"
+"POT-Creation-Date: 2026-12-08T17:54:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: 3d-viewer-block\n"
 
 #. Plugin Name of the plugin
 #: plugin.php
-msgid "3D Viewer Block"
+msgid "3D Viewer Block – Bring Your Products to Life with Interactive 3D"
 msgstr ""
 
 #. Description of the plugin
@@ -34,47 +34,47 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: build/render.php:62
+#: build/render.php:47
 #: build/index.js:1
 msgid "3D model"
 msgstr ""
 
-#: build/render.php:130
+#: build/render.php:107
 #: build/index.js:1
 msgid "Zoom in"
 msgstr ""
 
-#: build/render.php:131
+#: build/render.php:108
 #: build/index.js:1
 msgid "Zoom out"
 msgstr ""
 
-#: build/render.php:132
+#: build/render.php:109
 #: build/index.js:1
 msgid "Take screenshot"
 msgstr ""
 
-#: build/render.php:133
+#: build/render.php:110
 #: build/index.js:1
 msgid "Download 3D model"
 msgstr ""
 
-#: build/render.php:134
+#: build/render.php:111
 #: build/index.js:1
 msgid "Fullscreen"
 msgstr ""
 
-#: build/render.php:153
+#: build/render.php:145
 #: build/index.js:1
 msgid "Loading 3D model"
 msgstr ""
 
-#: build/render.php:158
+#: build/render.php:150
 #: build/index.js:1
 msgid "3D viewer controls"
 msgstr ""
 
-#: build/render.php:175
+#: build/render.php:167
 #: build/index.js:1
 msgid "The 3D model could not be loaded."
 msgstr ""
@@ -105,6 +105,46 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Top left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Help"
+msgstr ""
+
+#: build/index.js:1
+msgid "Read Documentation"
+msgstr ""
+
+#: build/index.js:1
+msgid "Contact Support"
+msgstr ""
+
+#: build/index.js:1
+msgid "Rate Plugin"
+msgstr ""
+
+#: build/index.js:1
+msgid "Other Plugins"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enter URL"
+msgstr ""
+
+#: build/index.js:1
+msgid "Edit Image:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Desktop"
+msgstr ""
+
+#: build/index.js:1
+msgid "Tablet"
+msgstr ""
+
+#: build/index.js:1
+msgid "Mobile"
 msgstr ""
 
 #: build/index.js:1

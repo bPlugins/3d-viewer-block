@@ -32,6 +32,8 @@ module.exports = {
 	],
 	rules: {
 		'func-names': 'off',
+		// The block builds on its own; shared controls are local copies in src/Components/Backend/Controls.
+		'no-restricted-imports': ['error', { patterns: [{ group: ['**/bpl-tools/**'], message: 'Use the local copies in src/Components/Backend/Controls and src/utils.' }] }],
 		'no-console': 'warn',
 		'no-unused-vars': ['warn', { 'argsIgnorePattern': '^_' }],
 		'react/jsx-filename-extension': [

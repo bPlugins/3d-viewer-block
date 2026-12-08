@@ -14,3 +14,10 @@ export const controlsPositions = [
 ];
 
 export const modelMimeTypes = ['model/gltf-binary'];
+
+// Units for the size fields.
+export const sizeUnits = [
+	{ value: 'px', label: 'px', default: 0 },
+	{ value: '%', label: '%', default: 0 },
+	{ value: 'em', label: 'em', default: 0 }
+];
