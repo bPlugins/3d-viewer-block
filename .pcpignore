@@ -1,0 +1,33 @@
+# Development files and folders that do not ship in the release zip.
+# Plugin Check reads this only when asked (wp plugin check 3d-viewer-block --use-pcpignore,
+# or "Use .pcpignore" on Tools > Plugin Check). WordPress.org scans every file regardless.
+# Paths are relative to the plugin root; a trailing slash marks a directory.
+
+# Directories
+.git/
+.github/
+.docs/
+.claude/
+.playwright-mcp/
+node_modules/
+src/
+bin/
+embed/
+embed-src/
+3d-viewer-block/
+
+# Files
+.DS_Store
+.env
+.distignore
+.gitignore
+.eslintrc.js
+.eslintignore
+CLAUDE.md
+PLAN.md
+readme.md
+gulpfile.mjs
+package.json
+package-lock.json
+webpack.config.js
+*.zip
